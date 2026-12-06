@@ -11,6 +11,10 @@
 | 구분 | 이름 | 파일 경로 | 역할 및 설명 (어떤 문제를 해결하는가) |
 | :--- | :--- | :--- | :--- |
 | **Asset** | Tab Icons | `src/assets/icons/tabs/` | 탭 네비게이션용 SVG 아이콘들 |
+| **Asset** | System Icons | `src/assets/icons/system/` | 피그마 시스템 아이콘 418개(학교 로고 제외). `scripts/generate-icons.js`로 생성 (단색은 currentColor) |
+| **Asset** | School Logos | `src/assets/images/shared/school/` | 학교 로고 10개 PNG(32pt, @2x·@3x) |
+| **Component** | Icon | `src/shared/components/Icon.tsx` | 아이콘 키로 시스템 아이콘·학교 로고 렌더. 레지스트리는 `iconRegistry.ts`(자동 생성), 학교 로고는 `schoolLogo.ts` |
+| **Component** | Button | `src/shared/components/Button.tsx` | 디자인시스템 공통 버튼. size(xlarge/large/medium/small) · type(primary/secondary/primary-line/outline/destructive-primary/destructive-secondary/kakao) · state(default/hover/pressed/disabled) |
 
 ---
 
@@ -41,8 +45,13 @@
 
 | 구분 | 이름 | 파일 경로 | 역할 및 설명 |
 | :--- | :--- | :--- | :--- |
-| **Constant** | Colors | `src/constants/colors.ts` | 테마 색상 팔레트 및 브랜드 토큰 |
-| **Constant** | Fonts | `src/constants/fonts.ts` | 폰트 시스템 및 사이즈 정의 |
+| **Constant** | Colors | `src/constants/colors.ts` | `palette`(원본 팔레트) · `color`(용도 토큰, 화면 코드는 이것만 사용) · `buttonColor`/`kakaoColor`(컴포넌트 토큰) · `colors`(v1 레거시) |
+| **Constant** | Typography | `src/constants/typography.ts` | Figma 텍스트 스타일(KR_Display/Headline/Body) 그대로의 텍스트 스타일 토큰 |
+| **Constant** | Radius | `src/constants/radius.ts` | radius02 ~ radius20, max |
+| **Constant** | Spacing | `src/constants/spacing.ts` | spacing02 ~ spacing48 (4·8 배수) |
+| **Constant** | Shadows | `src/constants/shadows.ts` | header · dock · flat · raised · float · sheet (boxShadow) |
+| **Constant** | Grid | `src/constants/grid.ts` | mobile(375, 4col) · tablet(768, 8col) · desktop(1920, 12col), 마진·거터 16 |
+| **Constant** | Fonts | `src/constants/fonts.ts` | v1 폰트 사이즈 정의 (레거시, 신규 코드는 Typography 사용) |
 | **Constant** | Config | `src/constants/index.ts` | 전역 상수 통합 Export |
 
 ---
