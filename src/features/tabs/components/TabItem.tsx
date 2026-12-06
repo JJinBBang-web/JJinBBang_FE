@@ -16,8 +16,6 @@ import TabMy from '@/assets/icons/tabs/tabMy.svg';
 import TabReview from '@/assets/icons/tabs/tabReview.svg';
 import TabWishlist from '@/assets/icons/tabs/tabWishlist.svg';
 import { color } from '@/constants/colors';
-import { spacing } from '@/constants/spacing';
-import { typography } from '@/constants/typography';
 
 export type TabName = 'home' | 'wishlist' | 'review' | 'content' | 'my';
 export type TabState = 'on' | 'off';
@@ -52,13 +50,7 @@ export const TabItem = (props: TabItemProps) => {
       accessibilityState={{ selected: isOn }}
       accessibilityLabel={label}
       onPress={onPress}
-      style={{
-        flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: spacing.spacing04,
-        paddingVertical: spacing.spacing12,
-      }}
+      className="flex-1 items-center justify-center gap-4 py-12"
     >
       <Icon
         width={ICON_SIZE}
@@ -67,10 +59,7 @@ export const TabItem = (props: TabItemProps) => {
       />
       <Text
         numberOfLines={1}
-        style={[
-          typography.KR_Body_14_SB,
-          { color: isOn ? color.text.primary : color.text['04'], textAlign: 'center' },
-        ]}
+        className={`typo-KR_Body_14_SB text-center ${isOn ? 'text-text-primary' : 'text-text-04'}`}
       >
         {label}
       </Text>

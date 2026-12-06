@@ -13,8 +13,6 @@ import { View } from 'react-native';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { color } from '@/constants/colors';
-
 import { TAB_ORDER, TabItem, type TabName } from './TabItem';
 
 export type BottomNavigationProps = {
@@ -29,14 +27,8 @@ export const BottomNavigation = (props: BottomNavigationProps) => {
   return (
     <View
       accessibilityRole="tablist"
-      style={{
-        flexDirection: 'row',
-        alignItems: 'flex-start',
-        backgroundColor: color.surface.white,
-        borderTopWidth: 1,
-        borderTopColor: color.divider['01'],
-        paddingBottom: insets.bottom,
-      }}
+      className="flex-row items-start border-t border-divider-01 bg-surface-white"
+      style={{ paddingBottom: insets.bottom }}
     >
       {TAB_ORDER.map((tab) => (
         <TabItem

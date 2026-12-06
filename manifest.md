@@ -54,6 +54,8 @@
 | **Constant** | Grid | `src/constants/grid.ts` | mobile(375, 4col) · tablet(768, 8col) · desktop(1920, 12col), 마진·거터 16 |
 | **Constant** | Fonts | `src/constants/fonts.ts` | v1 폰트 사이즈 정의 (레거시, 신규 코드는 Typography 사용) |
 | **Constant** | Config | `src/constants/index.ts` | 전역 상수 통합 Export |
+| **Config** | Tailwind | `tailwind.config.ts` | NativeWind 테마. 색·여백·모서리·글자 클래스를 src/constants 토큰에서 생성 (`bg-surface-primary`, `p-16`, `rounded-10`, `typo-KR_Body_14_SB`) |
+| **Style** | Global CSS | `src/styles/global.css` | Tailwind 진입 CSS. `app/_layout.tsx`에서 import |
 
 ---
 

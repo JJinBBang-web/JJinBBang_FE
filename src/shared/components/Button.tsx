@@ -7,10 +7,12 @@
  * - state: 보통은 넘기지 않습니다. 누름(pressed)·호버(hover, 웹)는 자동으로 처리되고,
  *          비활성은 `state="disabled"`로 지정합니다. 문서·스토리에서 특정 상태를 고정해 보여줄 때만 다른 값을 넘깁니다.
  * - leftIcon / rightIcon: 아이콘 노드 또는 현재 글자색을 받아 아이콘을 그리는 함수
+ * - className: 버튼 바깥 배치(너비, 여백)만 조절합니다.
  *
  * @example
  * <Button size="large" type="primary" text="후기 쓰기" onPress={handlePress} />
  * <Button size="medium" type="primary-line" text="더보기" rightIcon={(c) => <ChevronRight color={c} />} />
+ * <Button text="다음" className="w-full" />
  */
 import { type ReactNode, useState } from 'react';
 
@@ -23,9 +25,6 @@ import {
 } from 'react-native';
 
 import { buttonColor, color, kakaoColor } from '@/constants/colors';
-import { radius } from '@/constants/radius';
-import { spacing } from '@/constants/spacing';
-import { typography } from '@/constants/typography';
 
 export type ButtonSize = 'xlarge' | 'large' | 'medium' | 'small';
 export type ButtonType =
@@ -47,6 +46,8 @@ export type ButtonProps = Omit<PressableProps, 'style' | 'children' | 'disabled'
   state?: ButtonState;
   leftIcon?: ButtonIcon;
   rightIcon?: ButtonIcon;
+  /** 바깥 여백·너비 등 배치용 클래스 (예: "w-full mt-16"). 색·높이는 바꾸지 않습니다. */
+  className?: string;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -58,49 +59,39 @@ type Appearance = {
   contentColor: string;
 };
 
-const DISABLED_OPACITY = 0.4;
-
+/**
+ * 사이즈별 레이아웃 (Tailwind 클래스, 값은 src/constants 토큰에서 옴)
+ * - 높이·최소 너비는 토큰에 없는 버튼 전용 값이라 임의값([56px])으로 둡니다.
+ */
 const SIZE_STYLE = {
   xlarge: {
-    height: 56,
-    minWidth: 100,
-    paddingHorizontal: spacing.spacing16,
-    gap: spacing.spacing04,
-    borderRadius: radius.radius10,
-    text: typography.KR_Body_16_SB,
+    container: 'h-[56px] min-w-[100px] gap-4 px-16',
+    radius: 'rounded-10',
+    text: 'typo-KR_Body_16_SB',
     iconSize: 24,
   },
   large: {
-    height: 48,
-    minWidth: 90,
-    paddingHorizontal: spacing.spacing16,
-    gap: spacing.spacing04,
-    borderRadius: radius.radius10,
-    text: typography.KR_Body_16_SB,
+    container: 'h-[48px] min-w-[90px] gap-4 px-16',
+    radius: 'rounded-10',
+    text: 'typo-KR_Body_16_SB',
     iconSize: 20,
   },
   medium: {
-    height: 32,
-    minWidth: 60,
-    paddingHorizontal: spacing.spacing08,
-    gap: spacing.spacing04,
-    borderRadius: radius.radius08,
-    text: typography.KR_Body_12_SB,
+    container: 'h-[32px] min-w-[60px] gap-4 px-8',
+    radius: 'rounded-8',
+    text: 'typo-KR_Body_12_SB',
     iconSize: 16,
   },
   small: {
-    height: 24,
-    minWidth: 50,
-    paddingHorizontal: spacing.spacing08,
-    gap: spacing.spacing02,
-    borderRadius: radius.radius08,
-    text: typography.KR_Body_12_SB,
+    container: 'h-[24px] min-w-[50px] gap-2 px-8',
+    radius: 'rounded-8',
+    text: 'typo-KR_Body_12_SB',
     iconSize: 16,
   },
 } as const;
 
 /** 카카오 로그인 버튼은 카카오 가이드의 radius 12를 씁니다. */
-const KAKAO_RADIUS = radius.radius12;
+const KAKAO_RADIUS = 'rounded-12';
 
 const APPEARANCE: Record<ButtonType, Record<VisualState, Appearance>> = {
   primary: {
@@ -184,20 +175,33 @@ export const Button = (props: ButtonProps) => {
     state,
     leftIcon,
     rightIcon,
+    className,
     style,
     ...pressableProps
   } = props;
 
   const [isHovered, setIsHovered] = useState(false);
+  const [isPressed, setIsPressed] = useState(false);
   const isDisabled = state === 'disabled';
   const sizeStyle = SIZE_STYLE[size];
 
-  const getVisualState = (isPressed: boolean): VisualState => {
+  const getVisualState = (): VisualState => {
     if (state && state !== 'disabled') return state;
     if (isPressed) return 'pressed';
     if (isHovered) return 'hover';
     return 'default';
   };
+
+  const { backgroundColor, borderColor, contentColor } = APPEARANCE[type][getVisualState()];
+
+  const containerClassName = [
+    'flex-row items-center justify-center overflow-hidden',
+    sizeStyle.container,
+    type === 'kakao' ? KAKAO_RADIUS : sizeStyle.radius,
+    borderColor ? 'border' : '',
+    isDisabled ? 'opacity-40' : '',
+    className ?? '',
+  ].join(' ');
 
   return (
     <Pressable
@@ -213,41 +217,26 @@ export const Button = (props: ButtonProps) => {
         setIsHovered(false);
         pressableProps.onHoverOut?.(event);
       }}
-      style={({ pressed }) => {
-        const appearance = APPEARANCE[type][getVisualState(pressed)];
-
-        return [
-          {
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'center',
-            overflow: 'hidden',
-            height: sizeStyle.height,
-            minWidth: sizeStyle.minWidth,
-            paddingHorizontal: sizeStyle.paddingHorizontal,
-            gap: sizeStyle.gap,
-            borderRadius: type === 'kakao' ? KAKAO_RADIUS : sizeStyle.borderRadius,
-            backgroundColor: appearance.backgroundColor,
-          },
-          appearance.borderColor && { borderWidth: 1, borderColor: appearance.borderColor },
-          isDisabled && { opacity: DISABLED_OPACITY },
-          style,
-        ];
+      onPressIn={(event) => {
+        setIsPressed(true);
+        pressableProps.onPressIn?.(event);
       }}
+      onPressOut={(event) => {
+        setIsPressed(false);
+        pressableProps.onPressOut?.(event);
+      }}
+      className={containerClassName}
+      style={[{ backgroundColor, borderColor }, style]}
     >
-      {({ pressed }) => {
-        const { contentColor } = APPEARANCE[type][getVisualState(pressed)];
-
-        return (
-          <>
-            {renderIcon(leftIcon, contentColor)}
-            <Text numberOfLines={1} style={[sizeStyle.text, { color: contentColor, textAlign: 'center', flexShrink: 1 }]}>
-              {text}
-            </Text>
-            {renderIcon(rightIcon, contentColor)}
-          </>
-        );
-      }}
+      {renderIcon(leftIcon, contentColor)}
+      <Text
+        numberOfLines={1}
+        className={`shrink text-center ${sizeStyle.text}`}
+        style={{ color: contentColor }}
+      >
+        {text}
+      </Text>
+      {renderIcon(rightIcon, contentColor)}
     </Pressable>
   );
 };

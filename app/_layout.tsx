@@ -1,3 +1,5 @@
+import '@/styles/global.css';
+
 import { useEffect } from 'react';
 
 import { useFonts } from 'expo-font';
