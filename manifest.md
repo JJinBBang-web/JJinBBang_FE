@@ -10,7 +10,7 @@
 
 | 구분 | 이름 | 파일 경로 | 역할 및 설명 (어떤 문제를 해결하는가) |
 | :--- | :--- | :--- | :--- |
-| **Asset** | Tab Icons | `src/assets/icons/tabs/` | 탭 네비게이션용 SVG 아이콘들 |
+| **Asset** | Tab Icons | `src/assets/icons/tabs/` | 하단 내비게이션 탭 아이콘 5개 (currentColor, on/off 색은 TabItem에서 지정) |
 | **Asset** | System Icons | `src/assets/icons/system/` | 피그마 시스템 아이콘 418개(학교 로고 제외). `scripts/generate-icons.js`로 생성 (단색은 currentColor) |
 | **Asset** | School Logos | `src/assets/images/shared/school/` | 학교 로고 10개 PNG(32pt, @2x·@3x) |
 | **Component** | Icon | `src/shared/components/Icon.tsx` | 아이콘 키로 시스템 아이콘·학교 로고 렌더. 레지스트리는 `iconRegistry.ts`(자동 생성), 학교 로고는 `schoolLogo.ts` |
@@ -23,7 +23,8 @@
 
 | 도메인 | 종류(Component/Hook/Store) | 이름 | 파일 경로 | 역할 및 설명 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Navigation** | Component | TabBarIcon | `src/features/tabs/components/TabBarIcon.tsx` | 탭 레이아웃에서 사용되는 개별 탭 아이콘 및 라벨 세트 |
+| **Navigation** | Component | BottomNavigation | `src/features/tabs/components/BottomNavigation.tsx` | 하단 고정 탭 바 (Figma Bottom navigation, active). `app/(tabs)/_layout.tsx`의 tabBar로 사용 |
+| **Navigation** | Component | TabItem | `src/features/tabs/components/TabItem.tsx` | 하단 내비게이션 탭 하나 (Figma tab item, tab · state=on/off) |
 
 ---
 
