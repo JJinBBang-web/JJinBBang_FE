@@ -24,13 +24,11 @@
  *   <View className="px-16">...</View>
  * </BottomSheet>
  */
-import { type ReactNode, useEffect, useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
 
 import {
-  Keyboard,
   KeyboardAvoidingView,
   Modal,
-  PanResponder,
   Platform,
   Pressable,
   ScrollView,
@@ -40,23 +38,25 @@ import {
   View,
 } from 'react-native';
 
-import Animated, {
-  Easing,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { scheduleOnRN } from 'react-native-worklets';
+
+import { useBottomSheetMotion } from '@/shared/hooks/useBottomSheetMotion';
+import { useKeyboardVisible } from '@/shared/hooks/useKeyboardVisible';
 
 import { Button, type ButtonProps } from './Button';
 import { Icon } from './Icon';
 
-export type BottomSheetProps = {
-  isOpen: boolean;
-  onClose: () => void;
+type BottomSheetHeaderProps = {
   title?: string;
   subtitle?: string;
+  /** 있으면 오른쪽 위에 닫기(X)를 보여줍니다. */
+  onPressClose?: () => void;
+};
+
+export type BottomSheetProps = Omit<BottomSheetHeaderProps, 'onPressClose'> & {
+  isOpen: boolean;
+  onClose: () => void;
   hasCloseButton?: boolean;
   children?: ReactNode;
   /** 스크롤되지 않고 아래에 고정되는 영역 (버튼) */
@@ -72,14 +72,46 @@ export type BottomSheetButtonProps = {
 
 /** 화면 높이 대비 시트 최대 높이 (Figma bottom sheet guide) */
 const MAX_HEIGHT_RATIO = 0.8;
-const ANIMATION = { duration: 280, easing: Easing.out(Easing.cubic) };
-/** 이 거리(px)나 속도(px/ms)를 넘겨 끌어내리면 닫습니다. */
-const CLOSE_DRAG_DISTANCE = 80;
-const CLOSE_DRAG_VELOCITY = 0.5;
-/** 이 거리(px)보다 적게 움직이면 끌기가 아니라 누르기로 봅니다. */
-const DRAG_START_DISTANCE = 4;
 
-/** 시트 하단 버튼 (Figma atomic_bottom_sheet type=button). secondary가 없으면 primary가 전체 너비를 씁니다. */
+/** 위쪽 손잡이 (Figma type=drawer) */
+const BottomSheetHandle = () => (
+  <View className="h-[28px] items-center justify-center">
+    <View className="h-[4px] w-[75px] rounded-full bg-surface-disabled" />
+  </View>
+);
+
+/** 제목·부제목·닫기 버튼 (Figma type=text) */
+const BottomSheetHeader = (props: BottomSheetHeaderProps) => {
+  const { title, subtitle, onPressClose } = props;
+
+  if (!title && !onPressClose) return null;
+
+  return (
+    <View className={`flex-row items-start gap-8 px-16 ${title ? 'py-10' : ''}`}>
+      <View className="flex-1 gap-6">
+        {title ? (
+          <Text accessibilityRole="header" className="typo-KR_Headline_20_B text-text-01">
+            {title}
+          </Text>
+        ) : null}
+        {subtitle ? <Text className="typo-KR_Body_14_R text-text-02">{subtitle}</Text> : null}
+      </View>
+
+      {onPressClose ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="닫기"
+          hitSlop={10}
+          onPress={onPressClose}
+        >
+          <Icon name="close" size={24} />
+        </Pressable>
+      ) : null}
+    </View>
+  );
+};
+
+/** 하단 버튼 (Figma type=button). secondary가 없으면 primary가 전체 너비를 씁니다. */
 export const BottomSheetButton = (props: BottomSheetButtonProps) => {
   const { primary, secondary } = props;
 
@@ -95,64 +127,15 @@ export const BottomSheet = (props: BottomSheetProps) => {
   const { isOpen, onClose, title, subtitle, hasCloseButton = false, children, footer } = props;
 
   const { height: windowHeight } = useWindowDimensions();
-  const { bottom: bottomInset } = useSafeAreaInsets();
+  const { bottom: safeAreaBottom } = useSafeAreaInsets();
+  const isKeyboardVisible = useKeyboardVisible();
+
   const maxHeight = windowHeight * MAX_HEIGHT_RATIO;
-
-  // 닫히는 애니메이션이 보이도록 isOpen이 false가 된 뒤에도 잠시 남겨 둡니다.
-  const [isMounted, setIsMounted] = useState(isOpen);
-  const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
-  const progress = useSharedValue(0);
-  const dragY = useSharedValue(0);
-
-  if (isOpen && !isMounted) setIsMounted(true);
-
-  useEffect(() => {
-    progress.set(
-      withTiming(isOpen ? 1 : 0, ANIMATION, (isFinished) => {
-        if (isFinished && !isOpen) scheduleOnRN(setIsMounted, false);
-      }),
-    );
-  }, [isOpen, progress]);
-
-  useEffect(() => {
-    const showListener = Keyboard.addListener('keyboardDidShow', () => setIsKeyboardVisible(true));
-    const hideListener = Keyboard.addListener('keyboardDidHide', () => setIsKeyboardVisible(false));
-    return () => {
-      showListener.remove();
-      hideListener.remove();
-    };
-  }, []);
-
-  const panResponder = useMemo(
-    () =>
-      PanResponder.create({
-        onMoveShouldSetPanResponder: (_, { dx, dy }) =>
-          dy > DRAG_START_DISTANCE && dy > Math.abs(dx),
-        onPanResponderMove: (_, { dy }) => dragY.set(Math.max(0, dy)),
-        onPanResponderRelease: (_, { dy, vy }) => {
-          dragY.set(withTiming(0, ANIMATION));
-          if (dy > CLOSE_DRAG_DISTANCE || vy > CLOSE_DRAG_VELOCITY) onClose();
-        },
-        onPanResponderTerminate: () => dragY.set(withTiming(0, ANIMATION)),
-      }),
-    [dragY, onClose],
-  );
-
-  const dimStyle = useAnimatedStyle(() => ({ opacity: progress.get() }));
-  const sheetStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: (1 - progress.get()) * maxHeight + dragY.get() }],
-  }));
-
-  const closeButton = hasCloseButton ? (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel="닫기"
-      hitSlop={10}
-      onPress={onClose}
-    >
-      <Icon name="close" size={24} />
-    </Pressable>
-  ) : null;
+  const { isMounted, dimStyle, sheetStyle, dragHandlers } = useBottomSheetMotion({
+    isOpen,
+    onClose,
+    hiddenOffset: maxHeight,
+  });
 
   return (
     <Modal
@@ -179,26 +162,13 @@ export const BottomSheet = (props: BottomSheetProps) => {
         <Animated.View accessibilityViewIsModal style={[{ maxHeight, flexShrink: 1 }, sheetStyle]}>
           <View className="shrink overflow-hidden rounded-t-20 bg-background-white">
             {/* select-none: 웹에서 글자가 선택되면 끌기가 취소됩니다. */}
-            <View {...panResponder.panHandlers} className="select-none">
-              <View className="h-[28px] items-center justify-center">
-                <View className="h-[4px] w-[75px] rounded-full bg-surface-disabled" />
-              </View>
-
-              {title ? (
-                <View className="flex-row items-start gap-8 px-16 py-10">
-                  <View className="flex-1 gap-6">
-                    <Text accessibilityRole="header" className="typo-KR_Headline_20_B text-text-01">
-                      {title}
-                    </Text>
-                    {subtitle ? (
-                      <Text className="typo-KR_Body_14_R text-text-02">{subtitle}</Text>
-                    ) : null}
-                  </View>
-                  {closeButton}
-                </View>
-              ) : (
-                <View className="items-end px-16">{closeButton}</View>
-              )}
+            <View {...dragHandlers} className="select-none">
+              <BottomSheetHandle />
+              <BottomSheetHeader
+                title={title}
+                subtitle={subtitle}
+                onPressClose={hasCloseButton ? onClose : undefined}
+              />
             </View>
 
             <ScrollView
@@ -210,7 +180,9 @@ export const BottomSheet = (props: BottomSheetProps) => {
             </ScrollView>
 
             {footer}
-            <View style={{ height: isKeyboardVisible ? 0 : bottomInset }} />
+
+            {/* 키보드가 올라오면 홈 인디케이터가 가려지므로 하단 여백을 없앱니다. */}
+            <View style={{ height: isKeyboardVisible ? 0 : safeAreaBottom }} />
           </View>
         </Animated.View>
       </KeyboardAvoidingView>
