@@ -47,7 +47,7 @@ export type TextFieldProps = Omit<
   rightIcon?: ReactNode;
   /** 남은 시간 (예: "03:00") */
   time?: string;
-  button?: Pick<ButtonProps, 'text' | 'onPress' | 'state'>;
+  button?: Pick<ButtonProps, 'text' | 'onPress' | 'state' | 'type'>;
 };
 
 const SIZE_STYLE = {
