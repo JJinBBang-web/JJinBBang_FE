@@ -16,11 +16,12 @@
  * <TextField value={email} state="error" message="이 학교의 웹메일이 아니에요"
  *   button={{ text: '재전송', onPress: handleResend }} />
  */
-import { type ComponentProps, type ReactNode, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 
 import { Text, TextInput, View } from 'react-native';
 
 import { color } from '@/constants/colors';
+import { useFieldFocus } from '@/shared/hooks/useFieldFocus';
 
 import { Button, type ButtonProps } from './Button';
 import {
@@ -28,7 +29,6 @@ import {
   FIELD_PLACEHOLDER_COLOR,
   FieldFrame,
   type FieldState,
-  getFocusedFieldState,
   isFieldEditable,
 } from './FieldFrame';
 
@@ -75,8 +75,7 @@ export const TextField = (props: TextFieldProps) => {
     ...inputProps
   } = props;
 
-  const [isFocused, setIsFocused] = useState(false);
-  const fieldState = getFocusedFieldState(state, isFocused);
+  const { fieldState, focusHandlers } = useFieldFocus({ state, onFocus, onBlur });
   const sizeStyle = SIZE_STYLE[size];
 
   return (
@@ -97,17 +96,10 @@ export const TextField = (props: TextFieldProps) => {
             selectionColor={color.surface.primary}
             placeholderTextColor={FIELD_PLACEHOLDER_COLOR[fieldState]}
             {...inputProps}
+            {...focusHandlers}
             value={value}
             maxLength={maxLength}
             editable={isFieldEditable(state)}
-            onFocus={(event) => {
-              setIsFocused(true);
-              onFocus?.(event);
-            }}
-            onBlur={(event) => {
-              setIsFocused(false);
-              onBlur?.(event);
-            }}
             className={`h-full min-w-0 flex-1 p-0 text-text-01 outline-none ${sizeStyle.text}`}
           />
           {rightIcon}

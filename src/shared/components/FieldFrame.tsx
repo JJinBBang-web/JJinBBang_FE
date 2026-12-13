@@ -73,10 +73,6 @@ const MESSAGE_COLOR: Record<FieldState, string> = {
   readonly: 'text-text-02',
 };
 
-/** 입력할 수 있는 기본 상태에서 포커스를 받았을 때만 '입력 중'으로 바꿉니다. */
-export const getFocusedFieldState = (state: FieldState, isFocused: boolean): FieldState =>
-  state === 'default' && isFocused ? 'selected' : state;
-
 export const isFieldEditable = (state: FieldState) => state !== 'disabled' && state !== 'readonly';
 
 const FieldCountText = (props: FieldCount) => {
