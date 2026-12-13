@@ -105,7 +105,7 @@ export const WebmailForm = (props: WebmailFormProps) => {
             state={isEmailInvalid ? 'error' : 'default'}
             message={isEmailInvalid ? '이 학교의 웹메일이 아니에요' : undefined}
             button={{
-              text: isCodeRequested ? '다시 받기' : '인증번호 받기',
+              text: isCodeRequested ? '재전송' : '인증번호 받기',
               type: 'outline',
               state: email ? 'default' : 'disabled',
               onPress: requestCode,
