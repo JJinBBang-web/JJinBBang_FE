@@ -105,6 +105,21 @@ export const palette = {
   favorite: {
     500: '#ff4967',
   },
+  positive: {
+    50: '#ecf4ff',
+    500: '#4492ff',
+  },
+  negative: {
+    50: '#ffedf0',
+    500: '#ff4967',
+  },
+  /** 콘텐츠 카테고리 (Figma 변수 `color/category/*`) */
+  category: {
+    tip: { 50: '#fff3ed' },
+    realEstate: { 50: '#ecf4ff', 500: '#4492ff' },
+    life: { 50: '#e9f7ef', 500: '#2e9e5b' },
+    school: { 50: '#f1edff', 500: '#6e56cf' },
+  },
   neutral: {
     black90: 'rgba(0, 0, 0, 0.9)',
     black80: 'rgba(0, 0, 0, 0.8)',
@@ -146,6 +161,16 @@ export const color = {
     dangerSubtle: palette.error[100], // 오류 안내 배경
     successSubtle: palette.success[100], // 성공 안내 배경
     informationSubtle: palette.information[100], // 정보 안내 배경
+    warningSubtle: palette.warning[100], // 주의 안내 배경
+    positive: palette.positive[500], // 좋은 평가 면
+    positiveSubtle: palette.positive[50], // 좋은 평가 연한 면
+    negative: palette.negative[500], // 나쁜 평가 면
+    negativeSubtle: palette.negative[50], // 나쁜 평가 연한 면
+    categoryTipSubtle: palette.category.tip[50], // 콘텐츠 카테고리: 꿀팁
+    categoryRealEstateSubtle: palette.category.realEstate[50], // 콘텐츠 카테고리: 부동산
+    categoryLifeSubtle: palette.category.life[50], // 콘텐츠 카테고리: 생활
+    categorySchoolSubtle: palette.category.school[50], // 콘텐츠 카테고리: 학교생활
+    graySubtlest: palette.gray[25],
     graySubtle: palette.gray[100],
     primary: palette.keycolor[700], // 주황 면 (CTA)
     disabled: palette.gray[150], // 비활성 면
@@ -162,6 +187,13 @@ export const color = {
     danger: palette.error[500],
     success: palette.success[800],
     information: palette.information[800],
+    warning: palette.warning[800],
+    positive: palette.positive[500],
+    negative: palette.negative[500],
+    categoryTip: palette.keycolor[800],
+    categoryRealEstate: palette.category.realEstate[500],
+    categoryLife: palette.category.life[500],
+    categorySchool: palette.category.school[500],
   },
   border: {
     primary: palette.keycolor[700],

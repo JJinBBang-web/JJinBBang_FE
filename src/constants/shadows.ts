@@ -25,6 +25,8 @@ export const shadows = {
   raised: createShadow(0, 2, 16, palette.neutral.black08),
   /** FAB 등 스크롤과 무관하게 고정되는 UI */
   float: createShadow(0, 1, 2, palette.neutral.black06),
+  /** 지도 FAB·마커. Figma에 스타일로 등록되지 않은 값이라 컴포넌트 수치를 그대로 옮겼습니다. */
+  fab: createShadow(0, 2, 8, palette.neutral.black20),
   /** Bottom sheet. 가장 큰 강조 */
   sheet: createShadow(0, 4, 20, palette.neutral.black30),
 } as const;
