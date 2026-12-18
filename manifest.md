@@ -28,12 +28,20 @@
 | **Component** | DotBadge | `src/shared/components/DotBadge.tsx` | 점 뱃지(Figma Dot badge, 6×6 주황 점 + 흰 테두리). `placement`(text · button · circle)로 Figma 가이드 위치 |
 | **Component** | RatingOption | `src/shared/components/RatingOption.tsx` | 3단계 평가 선택 버튼 104×100 (Figma ratingOption). type(good/neutral/bad) · state(default/pressed/selected/disabled). role=radio, 누름은 자동 |
 | **Component** | JjinbbangFace | `src/shared/components/JjinbbangFace.tsx` | 찐빵 얼굴 평가 아이콘 (Figma jjinbbangFace). name(good/neutral/bad) · type(default 외곽선 / fill 채움+흰 표정) · size · color |
-| **Helper** | rating | `src/shared/components/rating.ts` | 평가 공용 값. `RatingType` · `RATING_LABEL`(문구) · `pendingColor`(colors.ts에 아직 없는 Figma 색의 임시 값, B가 토큰 추가하면 `color`로 교체) |
+| **Helper** | rating | `src/shared/components/rating.ts` | 평가 공용 값. `RatingType` · `RATING_LABEL`(문구) |
 | **Component** | SearchBar | `src/shared/components/SearchBar.tsx` | 검색창(Figma search bar 10개 variant). barStyle(pill/box, Figma `style`) · size(large/medium) · state(default/focused/filled/result). default·result는 눌러서 이동하는 안내 문구형, focused·filled는 입력창 + 최근·추천 검색어 패널(Chip). 입력 화면으로 바꿀 때는 autoFocus 필요 |
 | **Component** | SegmentControl | `src/shared/components/SegmentControl.tsx` | 같은 화면에서 보기만 바꾸는 알약 선택(Figma segmentedControl). items(2~3개, 타입으로 제한) / value / onChange. size(medium 40 · small 34, 기본 medium) · width(full 균등 분할 · hug 글자 폭, 기본 full). 페이지·목록을 나눌 땐 TabBar |
 | **Component** | Tooltip | `src/shared/components/Tooltip.tsx` | 검정 말풍선(말꼬리 아래 가운데). text · highlightText · onClose |
 | **Asset** | Rating Icons | `src/assets/icons/rating/` | 찐빵 얼굴 6개(good/neutral/bad × 외곽선/fill, currentColor, fill의 표정은 흰색). JjinbbangFace에서 사용 |
 | **Asset** | Shared Icons | `src/assets/icons/shared/` | 시스템 아이콘에 없는 공용 도형. tooltipTail(툴팁 말꼬리) |
+| **Asset** | Map Icons | `src/assets/icons/map/` | 지도 전용 아이콘(현재 위치, 가격 마커 꼬리). 통합 아이콘 세트에 없는 것만 둠 |
+| **Component** | BottomCTA | `src/shared/components/BottomCTA.tsx` | 화면 하단 고정 버튼 영역. layout(single/horizontal/vertical) · primary · secondary · safeArea |
+| **Component** | Dialog | `src/shared/components/Dialog.tsx` | 화면 중앙 팝업(딤 포함). layout(horizontal/vertical) · title · body · primary · secondary |
+| **Component** | Toast | `src/shared/components/Toast.tsx` | 짧은 안내 메시지. type(success/error/information/warning) · message. 위치와 시간은 화면에서 정함 |
+| **Component** | PaginationDot | `src/shared/components/PaginationDot.tsx` | 점 페이지 표시(최대 5개). total · current |
+| **Component** | PaginationNumber | `src/shared/components/PaginationNumber.tsx` | 숫자 페이지 버튼 하나. type(number/pre/next/double_pre/double_next) · state(selected/default) |
+| **Component** | NumberIndicator | `src/shared/components/NumberIndicator.tsx` | 이미지 위 "1/10" 표시. current · total · onPress |
+| **Component** | CategoryTag | `src/shared/components/CategoryTag.tsx` | 콘텐츠 카테고리 태그. category(tip/realEstate/life/campus) · surface(category/white) |
 
 ---
 
@@ -44,6 +52,17 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **Navigation** | Component | BottomNavigation | `src/features/tabs/components/BottomNavigation.tsx` | 하단 고정 탭 바 (Figma Bottom navigation, active). `app/(tabs)/_layout.tsx`의 tabBar로 사용 |
 | **Navigation** | Component | TabItem | `src/features/tabs/components/TabItem.tsx` | 하단 내비게이션 탭 하나 (Figma tab item, tab · state=on/off) |
+| **Map** | Component | MapMarker | `src/features/map/components/MapMarker.tsx` | 지도 마커. type(spot/region/province/building) · state(default/selected) |
+| **Map** | Component | MapMarkerPrice | `src/features/map/components/MapMarkerPrice.tsx` | 매물 가격 말풍선 마커. area · dealType · price · buildingName |
+| **Map** | Component | RoomCard | `src/features/map/components/RoomCard.tsx` | 매물 카드. type(standard/map) · rating(standard에서 RatingBadge 표시). 지도·최근 본 매물·관심 목록에서 사용 |
+| **Map** | Component | MapFab | `src/features/map/components/MapFab.tsx` | 지도 원형 버튼. icon(favorite/nearby/myLocation) · state(default/active) |
+| **Map** | Component | ViewSwitchFab | `src/features/map/components/ViewSwitchFab.tsx` | 지도·리뷰 보기 전환 버튼. view(map/review) |
+| **Review** | Component | PriceBox | `src/features/review/components/PriceBox.tsx` | 리뷰 상세 가격 상자. price · maintenance |
+| **Review** | Component | LocationInfo | `src/features/review/components/LocationInfo.tsx` | 리뷰 상세 주소와 지도. address · map |
+| **Content** | Component | ContentThumbnail | `src/features/content/components/ContentThumbnail.tsx` | 콘텐츠 탭 상단 배너. image · category · title · page · total |
+| **Content** | Component | TipBox | `src/features/content/components/TipBox.tsx` | 콘텐츠 본문 꿀팁 상자. title · content |
+| **Content** | Component | ActionBar | `src/features/content/components/ActionBar.tsx` | 콘텐츠 상세 하단 공유·좋아요. like(on/off) · likeCount |
+| **Content** | Component | ContentCard | `src/features/content/components/ContentCard.tsx` | 콘텐츠 카드. category · title · date · views · likes |
 
 ---
 
@@ -69,7 +88,7 @@
 | **Constant** | Typography | `src/constants/typography.ts` | Figma 텍스트 스타일(KR_Display/Headline/Body) 그대로의 텍스트 스타일 토큰 |
 | **Constant** | Radius | `src/constants/radius.ts` | radius02 ~ radius20, max |
 | **Constant** | Spacing | `src/constants/spacing.ts` | spacing02 ~ spacing48 (4·8 배수) |
-| **Constant** | Shadows | `src/constants/shadows.ts` | header · dock · flat · raised · float · sheet (boxShadow) |
+| **Constant** | Shadows | `src/constants/shadows.ts` | header · dock · flat · raised · float · fab · sheet (boxShadow) |
 | **Constant** | Grid | `src/constants/grid.ts` | mobile(375, 4col) · tablet(768, 8col) · desktop(1920, 12col), 마진·거터 16 |
 | **Constant** | Fonts | `src/constants/fonts.ts` | v1 폰트 사이즈 정의 (레거시, 신규 코드는 Typography 사용) |
 | **Constant** | Config | `src/constants/index.ts` | 전역 상수 통합 Export |
