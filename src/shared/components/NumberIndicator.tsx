@@ -10,7 +10,7 @@
  */
 import { Pressable, Text } from 'react-native';
 
-import { color, palette } from '@/constants/colors';
+import { color } from '@/constants/colors';
 
 import { Icon } from './Icon';
 
@@ -30,8 +30,7 @@ export const NumberIndicator = (props: NumberIndicatorProps) => {
       disabled={!onPress}
       hitSlop={10}
       onPress={onPress}
-      className="flex-row items-center gap-2 self-start rounded-full px-8 py-2"
-      style={{ backgroundColor: palette.neutral.black20 }}
+      className="flex-row items-center gap-2 self-start rounded-full bg-surface-overlaySubtle px-8 py-2"
     >
       <Text className="typo-KR_Body_12_SB text-text-white">{current}</Text>
       <Text className="typo-KR_Body_12_R text-text-white">/</Text>

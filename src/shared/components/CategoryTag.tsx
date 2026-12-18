@@ -10,8 +10,6 @@
  */
 import { Text, View } from 'react-native';
 
-import { palette } from '@/constants/colors';
-
 export type ContentCategory = 'tip' | 'realEstate' | 'life' | 'campus';
 
 export type CategoryTagProps = {
@@ -43,8 +41,7 @@ export const CategoryTag = (props: CategoryTagProps) => {
 
   return (
     <View
-      className={`self-start rounded-4 px-6 ${isWhite ? 'py-4' : `py-[3px] ${surfaceClassName}`}`}
-      style={isWhite ? { backgroundColor: palette.neutral.white75 } : undefined}
+      className={`self-start rounded-4 px-6 ${isWhite ? 'bg-surface-whiteOverlay py-4' : `py-[3px] ${surfaceClassName}`}`}
     >
       <Text
         className={`font-pretendard text-[11px] font-semibold leading-[14px] tracking-[0.34px] ${textClassName}`}

@@ -69,7 +69,7 @@ const BuildingMarker = (props: { label: string; isSelected: boolean }) => {
       className={`h-[28px] flex-row items-center gap-8 rounded-full border border-border-primary pr-16 ${
         isSelected ? 'bg-surface-primary' : 'bg-surface-white'
       }`}
-      style={shadows.fab}
+      style={shadows.elevated}
     >
       <View
         className={`-my-px -ml-px h-[28px] w-[28px] items-center justify-center rounded-full border border-border-primary ${

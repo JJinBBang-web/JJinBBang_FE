@@ -14,7 +14,7 @@ import { Pressable, Text, View } from 'react-native';
 
 import Animated, { Easing, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 
-import { color, palette } from '@/constants/colors';
+import { color } from '@/constants/colors';
 import { shadows } from '@/constants/shadows';
 import { Icon } from '@/shared/components/Icon';
 
@@ -45,13 +45,13 @@ export const ViewSwitchFab = (props: ViewSwitchFabProps) => {
   }));
 
   return (
-    <View className="self-start rounded-full" style={shadows.fab}>
+    <View className="self-start rounded-full" style={shadows.elevated}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={view === 'map' ? '지도로 보기' : '리뷰로 보기'}
         onPress={onPress}
-        className="w-[132px] overflow-hidden rounded-full"
-        style={{ height: HEIGHT, backgroundColor: palette.neutral.black90 }}
+        className="w-[132px] overflow-hidden rounded-full bg-surface-overlayStrong"
+        style={{ height: HEIGHT }}
       >
         {({ pressed }) => (
           <>

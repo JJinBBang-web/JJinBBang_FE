@@ -3,17 +3,16 @@
  *
  * @description 44×44 버튼입니다. 여러 개는 세로로 8 간격을 두고 쌓습니다.
  * - icon: favorite(즐겨찾기) / nearby(주변) / myLocation(현재 위치)
- * - state: default / active(켜짐, 아이콘이 주황)
+ * - state: default / active(켜짐, 아이콘이 주황). 누르는 동안 어두워집니다(PressableSurface)
  *
  * @example
  * <MapFab icon="myLocation" state="active" onPress={handlePressMyLocation} />
  */
-import { Pressable } from 'react-native';
-
 import MyLocation from '@/assets/icons/map/myLocation.svg';
 import { color } from '@/constants/colors';
 import { shadows } from '@/constants/shadows';
 import { Icon } from '@/shared/components/Icon';
+import { PressableSurface } from '@/shared/components/PressableSurface';
 
 export type MapFabIcon = 'favorite' | 'nearby' | 'myLocation';
 
@@ -44,15 +43,15 @@ export const MapFab = (props: MapFabProps) => {
   const isActive = state === 'active';
 
   return (
-    <Pressable
-      accessibilityRole="button"
+    <PressableSurface
       accessibilityLabel={LABEL[icon]}
-      accessibilityState={{ selected: isActive }}
+      aria-selected={isActive}
+      pressedOpacity={0.12}
       onPress={onPress}
       className="h-[44px] w-[44px] items-center justify-center rounded-full bg-background-white"
-      style={shadows.fab}
+      style={shadows.elevated}
     >
       {renderIcon(icon, isActive ? color.icon.icPrimary : color.icon.icGray)}
-    </Pressable>
+    </PressableSurface>
   );
 };

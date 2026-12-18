@@ -22,7 +22,7 @@
  */
 import { Image, type ImageSourcePropType, Pressable, Text, View } from 'react-native';
 
-import { color, palette } from '@/constants/colors';
+import { color } from '@/constants/colors';
 import { Icon } from '@/shared/components/Icon';
 import type { RatingType } from '@/shared/components/rating';
 import { RatingBadge } from '@/shared/components/RatingBadge';
@@ -52,7 +52,7 @@ const FavoriteButton = (props: { isFavorite: boolean; onPress?: () => void }) =>
     <Pressable
       accessibilityRole="button"
       accessibilityLabel="찜"
-      accessibilityState={{ selected: isFavorite }}
+      aria-selected={isFavorite}
       hitSlop={10}
       onPress={onPress}
       className="absolute right-[9px] top-[7px]"
@@ -60,7 +60,7 @@ const FavoriteButton = (props: { isFavorite: boolean; onPress?: () => void }) =>
       <Icon
         name="heart-fill"
         size={FAVORITE_ICON_SIZE}
-        color={isFavorite ? color.icon.favoriteOn : palette.neutral.black30}
+        color={isFavorite ? color.icon.favoriteOn : color.icon.favoriteOffOverlay}
       />
       <View className="absolute inset-0">
         <Icon name="heart" size={FAVORITE_ICON_SIZE} color={color.icon.favoriteOff} />
@@ -124,7 +124,7 @@ const MapContent = (props: Extract<RoomCardProps, { type: 'map' }>) => {
       <View className="flex-row gap-6">
         {tags.slice(0, MAX_TAGS).map((tag) => (
           <View key={tag} className="rounded-4 bg-surface-positiveSubtle px-6 py-[3px]">
-            <Text className="font-pretendard text-[10px] font-semibold leading-[14px] tracking-[-0.2px] text-text-positive">
+            <Text className="typo-KR_Body_10_SB text-text-positive">
               {tag}
             </Text>
           </View>

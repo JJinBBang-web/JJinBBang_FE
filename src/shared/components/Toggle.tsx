@@ -15,7 +15,8 @@ import { Platform, Pressable, type PressableProps, View, type ViewStyle } from '
 
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
-import { color, palette } from '@/constants/colors';
+import { color } from '@/constants/colors';
+import { shadows } from '@/constants/shadows';
 
 export type ToggleType = 'default' | 'selected';
 export type ToggleSize = 'large' | 'small';
@@ -73,7 +74,6 @@ const KNOB_COLOR: Record<ToggleType, string> = {
   selected: isAndroid ? color.surface.primary : color.surface.white,
 };
 
-const KNOB_SHADOW = `0px 2px 8px 0px ${palette.neutral.black20}`;
 const ANIMATION = { duration: 200 };
 
 export const Toggle = (props: ToggleProps) => {
@@ -106,7 +106,7 @@ export const Toggle = (props: ToggleProps) => {
             height: knobSize,
             borderRadius: knobSize / 2,
             backgroundColor: KNOB_COLOR[type],
-            boxShadow: KNOB_SHADOW,
+            ...shadows.elevated,
           },
           knobPosition,
         ]}

@@ -11,7 +11,7 @@
  */
 import { Image, Pressable, View } from 'react-native';
 
-import { palette } from '@/constants/colors';
+import { shadows } from '@/constants/shadows';
 import { Icon } from '@/shared/components/Icon';
 
 export type PhotoThumbProps = {
@@ -24,7 +24,6 @@ export type AddPhotoThumbProps = {
 };
 
 const THUMB_SIZE = 80;
-const REMOVE_BUTTON_SHADOW = `0px 2px 8px 0px ${palette.neutral.black20}`;
 
 export const PhotoThumb = (props: PhotoThumbProps) => {
   const { photoUrl, onRemove } = props;
@@ -40,7 +39,7 @@ export const PhotoThumb = (props: PhotoThumbProps) => {
         hitSlop={8}
         onPress={onRemove}
         className="absolute right-[-6px] top-[-6px] h-20 w-20 items-center justify-center rounded-full bg-background-white"
-        style={{ boxShadow: REMOVE_BUTTON_SHADOW }}
+        style={shadows.elevated}
       >
         <Icon name="circleClose-fill" size={16} />
       </Pressable>

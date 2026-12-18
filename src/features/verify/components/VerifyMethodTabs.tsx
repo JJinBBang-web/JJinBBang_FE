@@ -6,7 +6,7 @@
  * - enrolled: 재학생 인증 (학교 메일)
  *
  * @example
- * <VerifyMethodTabs selectedMethod={method} onSelect={setMethod} />
+ * <VerifyMethodTabs value={method} onChange={setMethod} />
  */
 import { Pressable, Text, View } from 'react-native';
 
@@ -16,8 +16,8 @@ import { Icon, type IconName } from '@/shared/components/Icon';
 export type VerifyMethod = 'freshman' | 'enrolled';
 
 export type VerifyMethodTabsProps = {
-  selectedMethod: VerifyMethod;
-  onSelect: (method: VerifyMethod) => void;
+  value: VerifyMethod;
+  onChange: (method: VerifyMethod) => void;
 };
 
 const METHODS: { method: VerifyMethod; label: string; icon: IconName }[] = [
@@ -31,12 +31,12 @@ const TAB_STYLE = {
 } as const;
 
 export const VerifyMethodTabs = (props: VerifyMethodTabsProps) => {
-  const { selectedMethod, onSelect } = props;
+  const { value, onChange } = props;
 
   return (
     <View accessibilityRole="tablist" className="flex-row gap-8">
       {METHODS.map(({ method, label, icon }) => {
-        const isSelected = method === selectedMethod;
+        const isSelected = method === value;
 
         return (
           <Pressable
@@ -44,7 +44,7 @@ export const VerifyMethodTabs = (props: VerifyMethodTabsProps) => {
             accessibilityRole="tab"
             accessibilityLabel={label}
             aria-selected={isSelected}
-            onPress={() => onSelect(method)}
+            onPress={() => onChange(method)}
             className={`h-[72px] flex-1 items-center justify-center gap-4 rounded-12 ${isSelected ? TAB_STYLE.on : TAB_STYLE.off}`}
           >
             <Icon

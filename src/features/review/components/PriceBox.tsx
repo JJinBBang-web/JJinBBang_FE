@@ -20,11 +20,11 @@ export const PriceBox = (props: PriceBoxProps) => {
 
   return (
     <View className="w-full flex-row flex-wrap items-baseline gap-x-6 rounded-12 bg-background-graySubtler px-16 py-12">
-      <Text className="font-pretendard text-[18px] font-semibold leading-[26px] tracking-[-0.04px] text-text-01">
+      <Text className="typo-KR_Body_18_SB text-text-01">
         {price}
       </Text>
       {maintenance ? (
-        <Text className="font-pretendard text-[14px] leading-[20px] tracking-[0.2px] text-text-02">
+        <Text className="typo-KR_Body_14_R text-text-02">
           {maintenance}
         </Text>
       ) : null}

@@ -41,7 +41,8 @@
  */
 import { Pressable, Text, TextInput, View } from 'react-native';
 
-import { color, palette } from '@/constants/colors';
+import { color } from '@/constants/colors';
+import { shadows } from '@/constants/shadows';
 import { CHIP_ICON_SIZE, Chip } from '@/shared/components/Chip';
 import { Icon } from '@/shared/components/Icon';
 
@@ -114,15 +115,13 @@ const ICON_SIZE = 20;
  * - default · result: 옅은 회색 면 + 테두리 한 바퀴, 완전 둥근 모양
  * - focused · filled: 흰 면 + 위쪽만 둥글게(아래 패널과 이어짐). focused는 아래쪽 테두리만, filled는 한 바퀴
  */
-// TODO(color): 옅은 회색 면은 Figma 변수 surface/gray-subtlest. colors.ts에 토큰이 생기면 color.surface.graySubtlest로 교체
-const GRAY_SUBTLEST = palette.gray[25];
 
 const FIELD_APPEARANCE: Record<
   SearchBarState,
   { backgroundColor: string; borderClassName: string; isEditable: boolean }
 > = {
-  default: { backgroundColor: GRAY_SUBTLEST, borderClassName: 'border', isEditable: false },
-  result: { backgroundColor: GRAY_SUBTLEST, borderClassName: 'border', isEditable: false },
+  default: { backgroundColor: color.surface.graySubtlest, borderClassName: 'border', isEditable: false },
+  result: { backgroundColor: color.surface.graySubtlest, borderClassName: 'border', isEditable: false },
   focused: { backgroundColor: color.surface.white, borderClassName: 'border-b', isEditable: true },
   filled: { backgroundColor: color.surface.white, borderClassName: 'border', isEditable: true },
 };
@@ -134,7 +133,6 @@ const CORNER = {
 } as const;
 
 /** 입력 중(focused · filled)에는 검색창과 패널이 떠 있는 모양입니다. Figma drop-shadow 0 2 4 20% (shadows 토큰에 없는 값) */
-const FLOATING_SHADOW = { boxShadow: `0px 2px 4px 0px ${palette.neutral.black20}` } as const;
 
 /** 최근 검색어 칩의 X 누름 영역 너비 = 칩 오른쪽 안쪽 여백 10 + 아이콘 + 아이콘 쪽 여백 10 (medium 칩 기준) */
 const REMOVE_TARGET_WIDTH = CHIP_ICON_SIZE.medium + 20;
@@ -247,7 +245,7 @@ export const SearchBar = (props: SearchBarProps) => {
   const fieldStyle = {
     backgroundColor,
     borderColor: color.border.disabled,
-    ...(isEditable ? FLOATING_SHADOW : null),
+    ...(isEditable ? shadows.floatingPanel : null),
   };
 
   const searchIcon = (
@@ -321,7 +319,7 @@ export const SearchBar = (props: SearchBarProps) => {
       {hasPanel ? (
         <View
           className={`gap-24 bg-surface-white px-16 py-20 ${corner.panel}`}
-          style={FLOATING_SHADOW}
+          style={shadows.floatingPanel}
         >
           {hasRecent ? (
             <KeywordSection
