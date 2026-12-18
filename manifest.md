@@ -21,7 +21,7 @@
 | **Component** | Slider | `src/shared/components/Slider.tsx` | 값 범위를 끌어서 정하는 슬라이더(Figma priceRangeSlider). type(range 두 손잡이 `[최소,최대]` / single 한 손잡이 숫자) · state(default / dragging, 끄는 동안 자동). min·max·step · valueText(위쪽 값 글자) · tickLabels(눈금 라벨). 제어 컴포넌트(value / onValueChange). 막대를 누르면 가까운 손잡이가 이동, 겹친 손잡이는 끄는 방향으로 선택. 관심목록 필터(월세·보증금)에서 사용 |
 | **Component** | Tab | `src/shared/components/Tab.tsx` | 한 줄 탭의 한 칸(Figma tab). state(default / selected, 선택 시 주황 SemiBold 글자 + 아래 표시선 2) · label · count(넘기면 이름 오른쪽에 항목 수). 높이 40 고정. 보통은 TabBar가 놓음 |
 | **Component** | TabBar | `src/shared/components/TabBar.tsx` | 탭 여러 칸 + 아래 구분선(Figma tabBar). items / value / onChange. layout(필수: fill 균등 분할 2~3개 / scroll 간격 20 가로 스크롤 4개 이상). 높이 40 · 좌우 여백 16 포함이라 화면 가장자리에 놓거나, px-16 부모 안이면 className="-mx-16". 같은 목록의 보기 방식만 바꿀 땐 SegmentControl |
-| **Component** | AppBar | `src/shared/components/AppBar.tsx` | 상단 앱 바(높이 56). leading / title / actions 슬롯. 상태바 영역은 제외 |
+| **Component** | AppBar | `src/shared/components/AppBar.tsx` | 상단 앱 바(높이 56, Figma App bar). depth(1 로고·제목 20B / 2+ 뒤로가기·제목 18SB) · titleAlign(left/center, center는 양옆 너비를 맞춰 제목을 가운데에) · title · onPressBack · leading · hasLeading · actions. 오른쪽 버튼은 `AppBarIconAction`(아이콘 24, badgeCount) · `AppBarTextAction`. 상태바 영역은 제외 |
 | **Component** | BasicBadge | `src/shared/components/BasicBadge.tsx` | 기본 뱃지(Figma Basic badge). label · size(small 39×22 / large 52×29, 기본 small). 지금은 outline · primary(주황 테두리)만. 여러 개는 쓰는 쪽에서 `gap-4`. 다른 type·color·review는 `badge/*`·`tag/*` 토큰이 생기면 추가. 평가 표시는 RatingBadge |
 | **Component** | RatingBadge | `src/shared/components/RatingBadge.tsx` | 평가 뱃지(Figma ratingBadge). rating(good/neutral/bad, 문구는 평가에 맞게 자동) · size(S 높이 26 / M 33, 기본 S). 읽기 전용 알약. 평가를 고르는 버튼은 RatingOption |
 | **Component** | CountBadge | `src/shared/components/CountBadge.tsx` | 개수 배지(Figma Count badge, 주황 원형 16). `max` 초과 시 `99+`. `placement="icon"`이면 배지 왼쪽 끝을 아이콘 오른쪽 끝에서 7 안쪽 · 위로 4에 놓음(한 자리 오른쪽 9, `99+` 약 18 나옴. Figma 가이드 4/14와 달라 확인 필요) |
@@ -33,7 +33,7 @@
 | **Component** | SegmentControl | `src/shared/components/SegmentControl.tsx` | 같은 화면에서 보기만 바꾸는 알약 선택(Figma segmentedControl). items(2~3개, 타입으로 제한) / value / onChange. size(medium 40 · small 34, 기본 medium) · width(full 균등 분할 · hug 글자 폭, 기본 full). 페이지·목록을 나눌 땐 TabBar |
 | **Component** | Tooltip | `src/shared/components/Tooltip.tsx` | 검정 말풍선(말꼬리 아래 가운데). text · highlightText · onClose |
 | **Asset** | Rating Icons | `src/assets/icons/rating/` | 찐빵 얼굴 6개(good/neutral/bad × 외곽선/fill, currentColor, fill의 표정은 흰색). JjinbbangFace에서 사용 |
-| **Asset** | Shared Icons | `src/assets/icons/shared/` | 시스템 아이콘에 없는 공용 도형. tooltipTail(툴팁 말꼬리) |
+| **Asset** | Shared Icons | `src/assets/icons/shared/` | 시스템 아이콘에 없는 공용 도형. tooltipTail(툴팁 말꼬리) · logoJjinbbang(App bar 찐빵 로고, 브랜드 색 고정) |
 | **Asset** | Map Icons | `src/assets/icons/map/` | 지도 전용 아이콘(현재 위치, 가격 마커 꼬리). 통합 아이콘 세트에 없는 것만 둠 |
 | **Component** | BottomCTA | `src/shared/components/BottomCTA.tsx` | 화면 하단 고정 버튼 영역. layout(single/horizontal/vertical) · primary · secondary · safeArea |
 | **Component** | Dialog | `src/shared/components/Dialog.tsx` | 화면 중앙 팝업(딤 포함). layout(horizontal/vertical) · title · description · primary · secondary · isOpen · onClose |
@@ -90,6 +90,7 @@
 | **Profile** | Component | VerifyChip | `src/features/profile/components/VerifyChip.tsx` | 학교 인증 여부 표시. status(unverified/reviewing/verified) · label |
 | **Profile** | Component | ActivitySummary | `src/features/profile/components/ActivitySummary.tsx` | 내 활동 숫자(리뷰·좋아요·조회) |
 | **Profile** | Component | BenefitCard | `src/features/profile/components/BenefitCard.tsx` | 로그인 혜택 한 줄. icon · title · description |
+| **Review** | Component | ReviewRow | `src/features/review/components/ReviewRow.tsx` | 리뷰 피드 후기 한 줄(Figma 리뷰/후기 행). rating · verifiedLabel · time · address · title · description · photoUrls(0장 none / 1장 single / 2장 이상 +N) · viewCount · likeCount(0이면 숨김) · onPressMap |
 | **Review** | Component | WriteFab | `src/features/review/components/WriteFab.tsx` | 후기 쓰기 떠 있는 버튼. 위치는 화면에서 |
 | **Review** | Component | WritableReviewRow | `src/features/review/components/WritableReviewRow.tsx` | 아직 안 쓴 후기 안내 한 줄. count · description |
 | **Review** | Component | ProgressHeader | `src/features/review/components/ProgressHeader.tsx` | 리뷰 작성 닫기 버튼과 진행 막대. total · step · onClose |
