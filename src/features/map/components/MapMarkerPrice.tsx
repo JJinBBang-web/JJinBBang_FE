@@ -11,7 +11,7 @@
 import { Text, View } from 'react-native';
 
 import MarkerTail from '@/assets/icons/map/markerTail.svg';
-import { color, palette } from '@/constants/colors';
+import { color } from '@/constants/colors';
 import { shadows } from '@/constants/shadows';
 
 export type MapMarkerPriceProps = {
@@ -26,19 +26,18 @@ const TAIL_HEIGHT = 9;
 
 export const MapMarkerPrice = (props: MapMarkerPriceProps) => {
   const { area, dealType, price, buildingName } = props;
-  const metaStyle = { color: palette.neutral.white75 };
 
   return (
     <View className="items-center self-start">
       <View
         className="min-w-[60px] items-center rounded-6 bg-surface-primary px-12 py-6"
-        style={shadows.fab}
+        style={shadows.elevated}
       >
         <View className="flex-row gap-[3px]">
-          <Text className="typo-KR_Body_10_SB" style={metaStyle}>
+          <Text className="typo-KR_Body_10_SB text-text-whiteSubtle">
             {area}
           </Text>
-          <Text className="typo-KR_Body_10_SB" style={metaStyle}>
+          <Text className="typo-KR_Body_10_SB text-text-whiteSubtle">
             {dealType}
           </Text>
         </View>
@@ -49,8 +48,7 @@ export const MapMarkerPrice = (props: MapMarkerPriceProps) => {
       </View>
       {buildingName ? (
         <View
-          className="rounded-full px-8 py-2"
-          style={{ backgroundColor: palette.neutral.black40 }}
+          className="rounded-full bg-surface-overlay px-8 py-2"
         >
           <Text className="typo-KR_Body_10_SB text-text-white">{buildingName}</Text>
         </View>

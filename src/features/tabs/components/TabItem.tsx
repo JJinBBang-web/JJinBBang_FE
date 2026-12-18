@@ -47,7 +47,7 @@ export const TabItem = (props: TabItemProps) => {
   return (
     <Pressable
       accessibilityRole="tab"
-      accessibilityState={{ selected: isOn }}
+      aria-selected={isOn}
       accessibilityLabel={label}
       onPress={onPress}
       className="flex-1 items-center justify-center gap-4 py-12"

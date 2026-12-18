@@ -71,7 +71,7 @@ export const TextArea = (props: TextAreaProps) => {
     >
       <TextInput
         accessibilityLabel={label}
-        accessibilityState={{ disabled: state === 'disabled' }}
+        aria-disabled={state === 'disabled'}
         cursorColor={color.surface.primary}
         selectionColor={color.surface.primary}
         placeholderTextColor={FIELD_PLACEHOLDER_COLOR[fieldState]}

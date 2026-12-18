@@ -21,7 +21,7 @@ import { Image, type ImageSourcePropType, Pressable, Text, View } from 'react-na
 
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { palette } from '@/constants/colors';
+import { color } from '@/constants/colors';
 import { CategoryTag, type ContentCategory } from '@/shared/components/CategoryTag';
 
 export type ContentThumbnailProps = {
@@ -42,10 +42,7 @@ const PageIndicator = (props: { page: number; total: number }) => {
       {Array.from({ length: total }, (_, index) => index + 1).map((item) => (
         <View
           key={item}
-          className={`h-6 rounded-full ${item === page ? 'w-[14px]' : 'w-6'}`}
-          style={{
-            backgroundColor: item === page ? palette.neutral.white100 : palette.neutral.white50,
-          }}
+          className={`h-6 rounded-full ${item === page ? 'w-[14px] bg-surface-white' : 'w-6 bg-surface-whiteOverlaySubtle'}`}
         />
       ))}
     </View>
@@ -71,8 +68,8 @@ export const ContentThumbnail = (props: ContentThumbnailProps) => {
         <Svg width="100%" height="100%">
           <Defs>
             <LinearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0.35" stopColor={palette.gray.black} stopOpacity={0} />
-              <Stop offset="1" stopColor={palette.gray.black} stopOpacity={0.65} />
+              <Stop offset="0.35" stopColor={color.surface.black} stopOpacity={0} />
+              <Stop offset="1" stopColor={color.surface.black} stopOpacity={0.65} />
             </LinearGradient>
           </Defs>
           <Rect width="100%" height="100%" fill={`url(#${gradientId})`} />
@@ -83,7 +80,7 @@ export const ContentThumbnail = (props: ContentThumbnailProps) => {
       <View className="flex-row items-end gap-12">
         <Text
           numberOfLines={2}
-          className="flex-1 font-pretendard text-[18px] font-semibold leading-[26px] tracking-[-0.04px] text-text-white"
+          className="flex-1 typo-KR_Body_18_SB text-text-white"
         >
           {title}
         </Text>

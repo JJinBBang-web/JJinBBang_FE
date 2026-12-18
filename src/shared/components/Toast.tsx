@@ -10,7 +10,7 @@
  */
 import { Text, View } from 'react-native';
 
-import { color, palette } from '@/constants/colors';
+import { color } from '@/constants/colors';
 import { shadows } from '@/constants/shadows';
 
 import { Icon, type IconName } from './Icon';
@@ -52,7 +52,7 @@ const APPEARANCE: Record<ToastType, ToastAppearance> = {
     container: 'bg-surface-warningSubtle',
     text: 'text-text-warning',
     icon: 'triangleExclamation-fill',
-    iconColor: palette.warning[500], // Figma에 아이콘 용도 토큰이 없습니다.
+    iconColor: color.icon.icWarning,
   },
 };
 

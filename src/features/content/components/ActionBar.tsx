@@ -45,7 +45,7 @@ export const ActionBar = (props: ActionBarProps) => {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`좋아요 ${likeCount}개`}
-        accessibilityState={{ selected: isLiked }}
+        aria-selected={isLiked}
         onPress={onPressLike}
         className={BUTTON_CLASS_NAME}
       >

@@ -21,7 +21,7 @@
 | **Component** | Slider | `src/shared/components/Slider.tsx` | 값 범위를 끌어서 정하는 슬라이더(Figma priceRangeSlider). type(range 두 손잡이 `[최소,최대]` / single 한 손잡이 숫자) · state(default / dragging, 끄는 동안 자동). min·max·step · valueText(위쪽 값 글자) · tickLabels(눈금 라벨). 제어 컴포넌트(value / onValueChange). 막대를 누르면 가까운 손잡이가 이동, 겹친 손잡이는 끄는 방향으로 선택. 관심목록 필터(월세·보증금)에서 사용 |
 | **Component** | Tab | `src/shared/components/Tab.tsx` | 한 줄 탭의 한 칸(Figma tab). state(default / selected, 선택 시 주황 SemiBold 글자 + 아래 표시선 2) · label · count(넘기면 이름 오른쪽에 항목 수). 높이 40 고정. 보통은 TabBar가 놓음 |
 | **Component** | TabBar | `src/shared/components/TabBar.tsx` | 탭 여러 칸 + 아래 구분선(Figma tabBar). items / value / onChange. layout(필수: fill 균등 분할 2~3개 / scroll 간격 20 가로 스크롤 4개 이상). 높이 40 · 좌우 여백 16 포함이라 화면 가장자리에 놓거나, px-16 부모 안이면 className="-mx-16". 같은 목록의 보기 방식만 바꿀 땐 SegmentControl |
-| **Component** | AppBar | `src/shared/components/AppBar.tsx` | 상단 앱 바(높이 56). leading / title / actions 슬롯. 상태바 영역은 제외 |
+| **Component** | AppBar | `src/shared/components/AppBar.tsx` | 상단 앱 바(높이 56, Figma App bar). depth(1 로고·제목 20B / 2+ 뒤로가기·제목 18SB) · titleAlign(left/center, center는 양옆 너비를 맞춰 제목을 가운데에) · title · onPressBack · leading · hasLeading · actions. 오른쪽 버튼은 `AppBarIconAction`(아이콘 24, badgeCount) · `AppBarTextAction`. 상태바 영역은 제외 |
 | **Component** | BasicBadge | `src/shared/components/BasicBadge.tsx` | 기본 뱃지(Figma Basic badge). label · size(small 39×22 / large 52×29, 기본 small). 지금은 outline · primary(주황 테두리)만. 여러 개는 쓰는 쪽에서 `gap-4`. 다른 type·color·review는 `badge/*`·`tag/*` 토큰이 생기면 추가. 평가 표시는 RatingBadge |
 | **Component** | RatingBadge | `src/shared/components/RatingBadge.tsx` | 평가 뱃지(Figma ratingBadge). rating(good/neutral/bad, 문구는 평가에 맞게 자동) · size(S 높이 26 / M 33, 기본 S). 읽기 전용 알약. 평가를 고르는 버튼은 RatingOption |
 | **Component** | CountBadge | `src/shared/components/CountBadge.tsx` | 개수 배지(Figma Count badge, 주황 원형 16). `max` 초과 시 `99+`. `placement="icon"`이면 배지 왼쪽 끝을 아이콘 오른쪽 끝에서 7 안쪽 · 위로 4에 놓음(한 자리 오른쪽 9, `99+` 약 18 나옴. Figma 가이드 4/14와 달라 확인 필요) |
@@ -33,15 +33,36 @@
 | **Component** | SegmentControl | `src/shared/components/SegmentControl.tsx` | 같은 화면에서 보기만 바꾸는 알약 선택(Figma segmentedControl). items(2~3개, 타입으로 제한) / value / onChange. size(medium 40 · small 34, 기본 medium) · width(full 균등 분할 · hug 글자 폭, 기본 full). 페이지·목록을 나눌 땐 TabBar |
 | **Component** | Tooltip | `src/shared/components/Tooltip.tsx` | 검정 말풍선(말꼬리 아래 가운데). text · highlightText · onClose |
 | **Asset** | Rating Icons | `src/assets/icons/rating/` | 찐빵 얼굴 6개(good/neutral/bad × 외곽선/fill, currentColor, fill의 표정은 흰색). JjinbbangFace에서 사용 |
-| **Asset** | Shared Icons | `src/assets/icons/shared/` | 시스템 아이콘에 없는 공용 도형. tooltipTail(툴팁 말꼬리) |
+| **Asset** | Shared Icons | `src/assets/icons/shared/` | 시스템 아이콘에 없는 공용 도형. tooltipTail(툴팁 말꼬리) · logoJjinbbang(App bar 찐빵 로고, 브랜드 색 고정) |
 | **Asset** | Map Icons | `src/assets/icons/map/` | 지도 전용 아이콘(현재 위치, 가격 마커 꼬리). 통합 아이콘 세트에 없는 것만 둠 |
 | **Component** | BottomCTA | `src/shared/components/BottomCTA.tsx` | 화면 하단 고정 버튼 영역. layout(single/horizontal/vertical) · primary · secondary · safeArea |
-| **Component** | Dialog | `src/shared/components/Dialog.tsx` | 화면 중앙 팝업(딤 포함). layout(horizontal/vertical) · title · body · primary · secondary |
+| **Component** | Dialog | `src/shared/components/Dialog.tsx` | 화면 중앙 팝업(딤 포함). layout(horizontal/vertical) · title · description · primary · secondary · isOpen · onClose |
 | **Component** | Toast | `src/shared/components/Toast.tsx` | 짧은 안내 메시지. type(success/error/information/warning) · message. 위치와 시간은 화면에서 정함 |
 | **Component** | PaginationDot | `src/shared/components/PaginationDot.tsx` | 점 페이지 표시(최대 5개). total · current |
 | **Component** | PaginationNumber | `src/shared/components/PaginationNumber.tsx` | 숫자 페이지 버튼 하나. type(number/pre/next/double_pre/double_next) · state(selected/default) |
 | **Component** | NumberIndicator | `src/shared/components/NumberIndicator.tsx` | 이미지 위 "1/10" 표시. current · total · onPress |
 | **Component** | CategoryTag | `src/shared/components/CategoryTag.tsx` | 콘텐츠 카테고리 태그. category(tip/realEstate/life/campus) · surface(category/white) |
+| **Component** | BottomSheet | `src/shared/components/BottomSheet.tsx` | 딤 위로 올라오는 모달 시트(Figma atomic_bottom_sheet). isOpen · onClose · title · subtitle · hasCloseButton · footer(`BottomSheetButton`). 높이는 내용에 맞추고 화면 80%까지 |
+| **Component** | TextField | `src/shared/components/TextField.tsx` | 한 줄 입력(Figma text field). size(large 56 / small 48) · state(입력 중·완료는 자동, success/error/required/disabled/readonly) · label · message · hasCount · rightIcon · time · button |
+| **Component** | TextArea | `src/shared/components/TextArea.tsx` | 여러 줄 입력(Figma text area). size(large / small) · state · message · hasCount |
+| **Component** | FieldFrame | `src/shared/components/FieldFrame.tsx` | TextField·TextArea 공통 틀(라벨, 안내 문구, 글자 수, 상태별 색). 화면에서 직접 쓰지 않음 |
+| **Component** | Checkbox | `src/shared/components/Checkbox.tsx` | 체크박스. type(circle/check_mark) · state(default/selected/disabled) · label · size(large/small) · weight |
+| **Component** | Radio | `src/shared/components/Radio.tsx` | 라디오 버튼. type(on/off) · label · size · weight. 묶음은 accessibilityRole="radiogroup" View |
+| **Component** | RadioCard | `src/shared/components/RadioCard.tsx` | 카드 모양 라디오. RadioCard(basic) · RadioIconCard(icon, 제목·설명). type(on/off) |
+| **Component** | Toggle | `src/shared/components/Toggle.tsx` | 켜고 끄는 스위치. type(default/selected) · size(large 51×31 / small 40×24, Android는 한 크기) |
+| **Component** | Dropdown | `src/shared/components/Dropdown.tsx` | 목록에서 하나 고르는 선택 상자(Figma dropdown box). size · state · label · value · onChange. 항목이 많으면 4번째를 반만 보여 줌 |
+| **Component** | Select | `src/shared/components/Select.tsx` | 글자와 화살표만 있는 작은 선택 버튼(정렬 등). size(small/medium/large) · label |
+| **Component** | Accordion | `src/shared/components/Accordion.tsx` | 제목을 누르면 펼쳐지는 항목(FAQ). title · content · hasQuestionMark |
+| **Component** | StepIndicator | `src/shared/components/StepIndicator.tsx` | 단계 진행 막대. steps · currentStep |
+| **Component** | Avatar | `src/shared/components/Avatar.tsx` | 동그란 프로필 사진. size(56/64/72/80) · imageUrl, 없으면 사람 아이콘 |
+| **Component** | PressableSurface | `src/shared/components/PressableSurface.tsx` | 누르는 동안 검은 덮개가 깔리는 영역. pressedOpacity(기본 0.04) · className. 목록 행·FAB의 눌림 표시에 사용 |
+| **Component** | MenuRow | `src/shared/components/MenuRow.tsx` | 아이콘과 이름이 있는 메뉴 한 줄. icon · label · onPress |
+| **Component** | OptionRow | `src/shared/components/OptionRow.tsx` | 제목과 설명이 있는 선택지 한 줄(누르면 다음 단계). title · description |
+| **Component** | SectionHeader | `src/shared/components/SectionHeader.tsx` | 구역 제목과 전체보기. title · onPressMore |
+| **Component** | EmptyState | `src/shared/components/EmptyState.tsx` | 내용이 없을 때 안내. icon · title · description · button |
+| **Hook** | useBottomSheetMotion | `src/shared/hooks/useBottomSheetMotion.ts` | BottomSheet 열림·닫힘 애니메이션과 끌어내려 닫기 |
+| **Hook** | useFieldFocus | `src/shared/hooks/useFieldFocus.ts` | 입력 컴포넌트가 포커스되면 '입력 중(selected)' 상태로 바꿈 |
+| **Hook** | useKeyboardVisible | `src/shared/hooks/useKeyboardVisible.ts` | 화면 키보드가 올라와 있는지 |
 
 ---
 
@@ -63,6 +84,28 @@
 | **Content** | Component | TipBox | `src/features/content/components/TipBox.tsx` | 콘텐츠 본문 꿀팁 상자. title · content |
 | **Content** | Component | ActionBar | `src/features/content/components/ActionBar.tsx` | 콘텐츠 상세 하단 공유·좋아요. like(on/off) · likeCount |
 | **Content** | Component | ContentCard | `src/features/content/components/ContentCard.tsx` | 콘텐츠 카드. category · title · date · views · likes |
+| **Auth** | Component | LoginBottomSheet | `src/features/auth/components/LoginBottomSheet.tsx` | 로그인이 필요할 때 올라오는 시트. isOpen · onClose · onPressKakaoLogin |
+| **Auth** | Component | TermsRow | `src/features/auth/components/TermsRow.tsx` | 약관 동의 한 줄. type(all/item) · label · isAgreed · onToggle · onPressDetail |
+| **Profile** | Component | ProfileHeader | `src/features/profile/components/ProfileHeader.tsx` | MY 화면 맨 위 내 정보. nickname · email · verifyChip |
+| **Profile** | Component | VerifyChip | `src/features/profile/components/VerifyChip.tsx` | 학교 인증 여부 표시. status(unverified/reviewing/verified) · label |
+| **Profile** | Component | ActivitySummary | `src/features/profile/components/ActivitySummary.tsx` | 내 활동 숫자(리뷰·좋아요·조회) |
+| **Profile** | Component | BenefitCard | `src/features/profile/components/BenefitCard.tsx` | 로그인 혜택 한 줄. icon · title · description |
+| **Review** | Component | ReviewCard | `src/features/review/components/ReviewCard.tsx` | 리뷰 피드 카드(Figma reviewCard). rating · verifiedLabel · time · address · title · description · photoUrls(0장 숨김 / 2장 이상 +N) · viewCount · likeCount(0이면 숨김) · isBlurred(미인증 사용자에게 본문 블러, expo-blur) · onPress · onPressMap |
+| **Review** | Component | ReviewRow | `src/features/review/components/ReviewRow.tsx` | 리뷰 피드 후기 한 줄(Figma 리뷰/후기 행). rating · verifiedLabel · time · address · title · description · photoUrls(0장 none / 1장 single / 2장 이상 +N) · viewCount · likeCount(0이면 숨김) · onPressMap |
+| **Review** | Component | WriteFab | `src/features/review/components/WriteFab.tsx` | 후기 쓰기 떠 있는 버튼. 위치는 화면에서 |
+| **Review** | Component | WritableReviewRow | `src/features/review/components/WritableReviewRow.tsx` | 아직 안 쓴 후기 안내 한 줄. count · description |
+| **Review** | Component | ProgressHeader | `src/features/review/components/ProgressHeader.tsx` | 리뷰 작성 닫기 버튼과 진행 막대. total · step · onClose |
+| **Review** | Component | RequirementRow | `src/features/review/components/RequirementRow.tsx` | 리뷰 작성 조건 안내 한 줄. icon · text |
+| **Review** | Component | PhotoUpload | `src/features/review/components/PhotoUpload.tsx` | 리뷰 사진 올리기. title · photoUrls · onPressAdd · onRemove |
+| **Review** | Component | PhotoThumb | `src/features/review/components/PhotoThumb.tsx` | 올린 사진 한 장(PhotoThumb)과 추가 칸(AddPhotoThumb) |
+| **Verify** | Component | VerifyMethodTabs | `src/features/verify/components/VerifyMethodTabs.tsx` | 학교 인증 방식 고르기. value(freshman/enrolled) · onChange |
+| **Verify** | Component | VerifyCodeInput | `src/features/verify/components/VerifyCodeInput.tsx` | 인증번호 입력 칸. 투명 입력란 하나로 붙여넣기·자동 완성 지원. value · onChange · state(default/error) |
+| **Verify** | Component | FileUpload | `src/features/verify/components/FileUpload.tsx` | 합격증 파일 올리기. file · onPressCamera · onPressPick · onRemove |
+| **Verify** | Component | CriteriaSummary | `src/features/verify/components/CriteriaSummary.tsx` | 합격증 인증 기준 요약. 누르면 VerifyGuideSheet |
+| **Verify** | Component | VerifyGuideSheet | `src/features/verify/components/VerifyGuideSheet.tsx` | 인증 기준 바텀시트. isOpen · onClose |
+| **Verify** | Component | PrivacyNotice | `src/features/verify/components/PrivacyNotice.tsx` | 회색 바탕 짧은 안내 한 줄. text |
+| **Verify** | Component | VerifyStatusBanner | `src/features/verify/components/VerifyStatusBanner.tsx` | 학교 인증 진행 상태 안내. status(reviewing/rejected/completed) · description · onPressAction · onClose |
+| **Verify** | Component | VerifyNotificationItem | `src/features/verify/components/VerifyNotificationItem.tsx` | 학교 인증 결과 알림 한 줄. state(pass/fail) · view(unread/read) · title · time · description |
 
 ---
 
@@ -88,7 +131,7 @@
 | **Constant** | Typography | `src/constants/typography.ts` | Figma 텍스트 스타일(KR_Display/Headline/Body) 그대로의 텍스트 스타일 토큰 |
 | **Constant** | Radius | `src/constants/radius.ts` | radius02 ~ radius20, max |
 | **Constant** | Spacing | `src/constants/spacing.ts` | spacing02 ~ spacing48 (4·8 배수) |
-| **Constant** | Shadows | `src/constants/shadows.ts` | header · dock · flat · raised · float · fab · sheet (boxShadow) |
+| **Constant** | Shadows | `src/constants/shadows.ts` | header · dock · flat · raised · float · elevated · floatingPanel · floatingButton · sheet (boxShadow) |
 | **Constant** | Grid | `src/constants/grid.ts` | mobile(375, 4col) · tablet(768, 8col) · desktop(1920, 12col), 마진·거터 16 |
 | **Constant** | Fonts | `src/constants/fonts.ts` | v1 폰트 사이즈 정의 (레거시, 신규 코드는 Typography 사용) |
 | **Constant** | Config | `src/constants/index.ts` | 전역 상수 통합 Export |
@@ -100,3 +143,16 @@
 ## 📝 관리 준수 사항
 1. **검색 우선 주의**: 컴포넌트/훅/스토어를 만들기 전 반드시 이 문서를 확인합니다.
 2. **역함수 방어 (No Reverse Import)**: `Screens` 내부의 모듈을 다른 화면이 필요로 하게 되면 직접 `import` 해선 안 됩니다. 즉시 해당 모듈을 `Features` 단으로 파일 위치를 이동(승격)시키고 이 문서에 등록해야 합니다.
+
+## 🎨 디자인시스템 컴포넌트 작성 규칙
+1. **props 이름**: Figma variant는 이름과 값을 그대로 씁니다(`type`, `size`, `state` 등). 그 밖의 prop은 아래를 따릅니다.
+   - 글자: 버튼·칩처럼 한 줄 글자 `text`, 체크박스·탭·메뉴 같은 컨트롤 이름 `label`, 제목·설명 `title`·`description`, 알림 문구 `message`
+   - 열림·닫힘: `isOpen`·`onClose` (Android 뒤로 가기·딤 누르기도 `onClose`)
+   - 여러 개 중 고르기: `value`·`onChange`
+   - boolean은 `is`·`has`·`can`으로 시작합니다.
+2. **접근성**: 상태는 `aria-selected`·`aria-checked`·`aria-disabled`·`aria-expanded`로 씁니다. (`accessibilityState`는 쓰지 않음)
+3. **글자**: `typo-*` 클래스만 씁니다. Figma 값이 타이포 토큰에 없으면 임의값으로 두지 말고 디자인 확인 후 토큰을 추가합니다.
+4. **색**: 컴포넌트에서는 용도 토큰(`color`, Tailwind `bg-surface-*` 등)만 씁니다. `palette`와 hex는 `src/constants`에서만 씁니다.
+5. **그림자**: `shadows` 토큰만 씁니다. 인라인 `boxShadow`는 쓰지 않습니다.
+6. **눌림 표시**: 면 위에 검은 덮개가 깔리는 눌림은 `PressableSurface`를 씁니다. 색이 바뀌는 눌림은 Button처럼 컴포넌트 안에서 처리합니다.
+7. **등록**: 새 폴더·컴포넌트·훅은 같은 PR에서 이 문서에 등록합니다. (`npm run check:all`)

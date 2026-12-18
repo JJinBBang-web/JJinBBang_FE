@@ -206,7 +206,7 @@ export const Button = (props: ButtonProps) => {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
+      aria-disabled={isDisabled}
       disabled={isDisabled}
       {...pressableProps}
       onHoverIn={(event) => {

@@ -18,7 +18,7 @@ export const TipBox = (props: TipBoxProps) => {
 
   return (
     <View className="w-full gap-6 rounded-8 border-l-[3px] border-border-primary bg-surface-primarySubtle px-16 py-[14px]">
-      <Text className="font-pretendard text-[14px] font-semibold leading-[20px] tracking-[0.2px] text-text-primary">
+      <Text className="typo-KR_Body_14_SB text-text-primary">
         {title}
       </Text>
       <Text className="font-pretendard text-[15px] leading-[22px] tracking-[0.14px] text-text-01">

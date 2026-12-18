@@ -3617,6 +3617,11 @@ expo-asset@~55.0.10:
     "@expo/image-utils" "^0.8.12"
     expo-constants "~55.0.9"
 
+expo-blur@~55.0.18:
+  version "55.0.18"
+  resolved "https://registry.npmjs.org/expo-blur/-/expo-blur-55.0.18.tgz"
+  integrity sha512-eXuVAahonZXLrXa//isvq72ed1to/MmbHUyd2WTkRH2/FjC9X91rZ4BUNIFBZnAxaNXQrKw/ITfG/VMVz1DIhQ==
+
 expo-constants@^55.0.8, expo-constants@^55.0.9, expo-constants@~55.0.9:
   version "55.0.9"
   resolved "https://registry.npmjs.org/expo-constants/-/expo-constants-55.0.9.tgz"

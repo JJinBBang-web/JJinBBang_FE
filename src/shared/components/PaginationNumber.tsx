@@ -51,7 +51,7 @@ export const PaginationNumber = (props: PaginationNumberProps) => {
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`${page}페이지`}
-      accessibilityState={{ selected: isSelected }}
+      aria-selected={isSelected}
       onPress={onPress}
       className={`h-40 min-w-[40px] items-center justify-center rounded-10 ${
         isSelected ? 'bg-surface-primary' : 'bg-background-white'
