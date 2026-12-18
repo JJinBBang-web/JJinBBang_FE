@@ -176,6 +176,7 @@ export const color = {
     disabled: palette.gray[150], // 비활성 면
     inactive: palette.gray[200], // 꺼진 면
     overlayStrong: palette.neutral.black90, // 진한 반투명 검정 면 (지도·리뷰 전환 버튼)
+    overlayMedium: palette.neutral.black60, // 사진 위 중간 반투명 검정 면 (사진 +N 표시)
     overlay: palette.neutral.black40, // 지도·사진 위 반투명 검정 면 (마커 건물명)
     overlaySubtle: palette.neutral.black20, // 사진 위 옅은 반투명 검정 면 (사진 장수 표시)
     whiteOverlay: palette.neutral.white75, // 사진 위 반투명 흰 면 (카테고리 태그)
