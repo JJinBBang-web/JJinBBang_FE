@@ -90,6 +90,7 @@
 | **Profile** | Component | VerifyChip | `src/features/profile/components/VerifyChip.tsx` | 학교 인증 여부 표시. status(unverified/reviewing/verified) · label |
 | **Profile** | Component | ActivitySummary | `src/features/profile/components/ActivitySummary.tsx` | 내 활동 숫자(리뷰·좋아요·조회) |
 | **Profile** | Component | BenefitCard | `src/features/profile/components/BenefitCard.tsx` | 로그인 혜택 한 줄. icon · title · description |
+| **Review** | Component | ReviewCard | `src/features/review/components/ReviewCard.tsx` | 리뷰 피드 카드(Figma reviewCard). rating · verifiedLabel · time · address · title · description · photoUrls(0장 숨김 / 2장 이상 +N) · viewCount · likeCount(0이면 숨김) · isBlurred(미인증 사용자에게 본문 블러, expo-blur) · onPress · onPressMap |
 | **Review** | Component | ReviewRow | `src/features/review/components/ReviewRow.tsx` | 리뷰 피드 후기 한 줄(Figma 리뷰/후기 행). rating · verifiedLabel · time · address · title · description · photoUrls(0장 none / 1장 single / 2장 이상 +N) · viewCount · likeCount(0이면 숨김) · onPressMap |
 | **Review** | Component | WriteFab | `src/features/review/components/WriteFab.tsx` | 후기 쓰기 떠 있는 버튼. 위치는 화면에서 |
 | **Review** | Component | WritableReviewRow | `src/features/review/components/WritableReviewRow.tsx` | 아직 안 쓴 후기 안내 한 줄. count · description |
