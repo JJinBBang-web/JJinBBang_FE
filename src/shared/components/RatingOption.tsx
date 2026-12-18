@@ -7,7 +7,6 @@
  *   고른 모양은 `state="selected"`, 비활성은 `state="disabled"`로 지정합니다.
  *   고른 상태는 색 · 채움 아이콘 · 2px 테두리 · 굵은 글자를 함께 바꿔 색만으로 구분하지 않습니다.
  * - 접근성: role=radio, 고르면 checked. 세 개를 묶는 그룹(radiogroup)은 쓰는 쪽에서 감싸 주세요.
- * - 색: colors.ts에 아직 없는 Figma 색은 `pendingColor`(임시)에서 가져옵니다.
  *
  * @example
  * <View className="flex-row justify-between">
@@ -27,7 +26,7 @@ import { Pressable, type PressableProps, Text, View } from 'react-native';
 
 import { color } from '@/constants/colors';
 import { JjinbbangFace, type JjinbbangFaceType } from '@/shared/components/JjinbbangFace';
-import { pendingColor, RATING_LABEL, type RatingType } from '@/shared/components/rating';
+import { RATING_LABEL, type RatingType } from '@/shared/components/rating';
 
 export type RatingOptionState = 'default' | 'pressed' | 'selected' | 'disabled';
 
@@ -67,7 +66,7 @@ const COMMON_APPEARANCE: Record<Exclude<RatingOptionState, 'selected'>, Appearan
     faceType: 'default',
   },
   disabled: {
-    backgroundColor: pendingColor.surface.graySubtlest,
+    backgroundColor: color.surface.graySubtlest,
     borderColor: color.divider['02'],
     borderWidth: 1,
     labelColor: color.text['04'],
@@ -80,12 +79,12 @@ const COMMON_APPEARANCE: Record<Exclude<RatingOptionState, 'selected'>, Appearan
 /** 고른 상태는 평가마다 색이 다릅니다. (Figma state=selected) */
 const SELECTED_APPEARANCE: Record<RatingType, Appearance> = {
   good: {
-    backgroundColor: pendingColor.surface.positiveSubtle,
-    borderColor: pendingColor.surface.positive,
+    backgroundColor: color.surface.positiveSubtle,
+    borderColor: color.surface.positive,
     borderWidth: 2,
-    labelColor: pendingColor.text.positive,
+    labelColor: color.text.positive,
     labelClassName: 'typo-KR_Body_14_SB',
-    iconColor: pendingColor.surface.positive,
+    iconColor: color.surface.positive,
     faceType: 'fill',
   },
   neutral: {
@@ -98,12 +97,12 @@ const SELECTED_APPEARANCE: Record<RatingType, Appearance> = {
     faceType: 'fill',
   },
   bad: {
-    backgroundColor: pendingColor.surface.negativeSubtle,
-    borderColor: pendingColor.surface.negative,
+    backgroundColor: color.surface.negativeSubtle,
+    borderColor: color.surface.negative,
     borderWidth: 2,
-    labelColor: pendingColor.text.negative,
+    labelColor: color.text.negative,
     labelClassName: 'typo-KR_Body_14_SB',
-    iconColor: pendingColor.surface.negative,
+    iconColor: color.surface.negative,
     faceType: 'fill',
   },
 };

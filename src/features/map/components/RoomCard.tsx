@@ -6,7 +6,7 @@
  * - type=map: 지도 하단 가로 카드. priceText · details
  * - tags: 최대 3개까지 보입니다
  * - isFavorite: 넘기면 사진 위에 찜 아이콘이 보입니다 (Figma의 showFavorite)
- * - ratingBadge: standard 오른쪽 위 평가 뱃지 자리. 공통 RatingBadge를 넣습니다 (Figma의 showRating)
+ * - rating: standard 오른쪽 위 평가 뱃지(good/neutral/bad). 넘기면 RatingBadge가 보입니다 (Figma의 showRating)
  *
  * @example
  * <RoomCard
@@ -20,12 +20,12 @@
  *   onPressFavorite={handleToggleFavorite}
  * />
  */
-import type { ReactNode } from 'react';
-
 import { Image, type ImageSourcePropType, Pressable, Text, View } from 'react-native';
 
 import { color, palette } from '@/constants/colors';
 import { Icon } from '@/shared/components/Icon';
+import type { RatingType } from '@/shared/components/rating';
+import { RatingBadge } from '@/shared/components/RatingBadge';
 
 type RoomCardBaseProps = {
   image: ImageSourcePropType;
@@ -38,7 +38,7 @@ type RoomCardBaseProps = {
 
 export type RoomCardProps = RoomCardBaseProps &
   (
-    | { type: 'standard'; region: string; deposit: string; rent: string; ratingBadge?: ReactNode }
+    | { type: 'standard'; region: string; deposit: string; rent: string; rating?: RatingType }
     | { type: 'map'; priceText: string; details: string }
   );
 
@@ -77,7 +77,7 @@ const PriceItem = (props: { label: string; value: string }) => (
 );
 
 const StandardContent = (props: Extract<RoomCardProps, { type: 'standard' }>) => {
-  const { region, title, deposit, rent, tags = [], ratingBadge } = props;
+  const { region, title, deposit, rent, tags = [], rating } = props;
 
   return (
     <View className="flex-1 flex-row items-start gap-4">
@@ -102,7 +102,7 @@ const StandardContent = (props: Extract<RoomCardProps, { type: 'standard' }>) =>
           ))}
         </View>
       </View>
-      {ratingBadge}
+      {rating ? <RatingBadge rating={rating} /> : null}
     </View>
   );
 };

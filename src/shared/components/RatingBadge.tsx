@@ -4,7 +4,6 @@
  * @description 후기에서 고른 평가 하나를 보여주는 읽기 전용 알약입니다. props 이름과 값은 Figma variant를 그대로 씁니다.
  * - rating: good(좋아요) / neutral(보통이에요) / bad(별로예요). 문구는 평가에 맞게 정해지므로 `label`은 받지 않습니다.
  * - size: S(카드, 글자 12, 높이 26) / M(상세, 글자 14, 높이 33). 기본 S
- * - 색: colors.ts에 아직 없는 Figma 색은 `pendingColor`(rating.ts)에서 가져옵니다.
  * - 여러 개를 나란히 놓을 때는 쓰는 쪽에서 `flex-row` 간격을 정해 주세요.
  * - 글자 폭만큼만 차지합니다(`self-start`). 배치용 `className`은 받지 않으니, 위치는 감싸는 쪽에서 정해 주세요.
  *
@@ -17,7 +16,7 @@
 import { Text, View } from 'react-native';
 
 import { color } from '@/constants/colors';
-import { pendingColor, RATING_LABEL, type RatingType } from '@/shared/components/rating';
+import { RATING_LABEL, type RatingType } from '@/shared/components/rating';
 
 export type RatingBadgeSize = 'S' | 'M';
 
@@ -35,18 +34,17 @@ const SIZE_STYLE = {
 /**
  * 평가별 색 (문구는 RATING_LABEL)
  *
- * 좋아요·별로예요의 색은 colors.ts에 아직 없어 임시 값(`pendingColor`)을 씁니다.
  * 보통이에요는 기존 토큰을 씁니다.
  */
 const RATING_COLOR: Record<RatingType, { backgroundColor: string; textColor: string }> = {
   good: {
-    backgroundColor: pendingColor.surface.positiveSubtle,
-    textColor: pendingColor.text.positive,
+    backgroundColor: color.surface.positiveSubtle,
+    textColor: color.text.positive,
   },
   neutral: { backgroundColor: color.background.graySubtle, textColor: color.text['01'] },
   bad: {
-    backgroundColor: pendingColor.surface.negativeSubtle,
-    textColor: pendingColor.text.negative,
+    backgroundColor: color.surface.negativeSubtle,
+    textColor: color.text.negative,
   },
 };
 

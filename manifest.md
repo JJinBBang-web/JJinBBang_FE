@@ -28,7 +28,7 @@
 | **Component** | DotBadge | `src/shared/components/DotBadge.tsx` | 점 뱃지(Figma Dot badge, 6×6 주황 점 + 흰 테두리). `placement`(text · button · circle)로 Figma 가이드 위치 |
 | **Component** | RatingOption | `src/shared/components/RatingOption.tsx` | 3단계 평가 선택 버튼 104×100 (Figma ratingOption). type(good/neutral/bad) · state(default/pressed/selected/disabled). role=radio, 누름은 자동 |
 | **Component** | JjinbbangFace | `src/shared/components/JjinbbangFace.tsx` | 찐빵 얼굴 평가 아이콘 (Figma jjinbbangFace). name(good/neutral/bad) · type(default 외곽선 / fill 채움+흰 표정) · size · color |
-| **Helper** | rating | `src/shared/components/rating.ts` | 평가 공용 값. `RatingType` · `RATING_LABEL`(문구) · `pendingColor`(colors.ts에 아직 없는 Figma 색의 임시 값, B가 토큰 추가하면 `color`로 교체) |
+| **Helper** | rating | `src/shared/components/rating.ts` | 평가 공용 값. `RatingType` · `RATING_LABEL`(문구) |
 | **Component** | SearchBar | `src/shared/components/SearchBar.tsx` | 검색창(Figma search bar 10개 variant). barStyle(pill/box, Figma `style`) · size(large/medium) · state(default/focused/filled/result). default·result는 눌러서 이동하는 안내 문구형, focused·filled는 입력창 + 최근·추천 검색어 패널(Chip). 입력 화면으로 바꿀 때는 autoFocus 필요 |
 | **Component** | SegmentControl | `src/shared/components/SegmentControl.tsx` | 같은 화면에서 보기만 바꾸는 알약 선택(Figma segmentedControl). items(2~3개, 타입으로 제한) / value / onChange. size(medium 40 · small 34, 기본 medium) · width(full 균등 분할 · hug 글자 폭, 기본 full). 페이지·목록을 나눌 땐 TabBar |
 | **Component** | Tooltip | `src/shared/components/Tooltip.tsx` | 검정 말풍선(말꼬리 아래 가운데). text · highlightText · onClose |
@@ -54,7 +54,7 @@
 | **Navigation** | Component | TabItem | `src/features/tabs/components/TabItem.tsx` | 하단 내비게이션 탭 하나 (Figma tab item, tab · state=on/off) |
 | **Map** | Component | MapMarker | `src/features/map/components/MapMarker.tsx` | 지도 마커. type(spot/region/province/building) · state(default/selected) |
 | **Map** | Component | MapMarkerPrice | `src/features/map/components/MapMarkerPrice.tsx` | 매물 가격 말풍선 마커. area · dealType · price · buildingName |
-| **Map** | Component | RoomCard | `src/features/map/components/RoomCard.tsx` | 매물 카드. type(standard/map). 지도·최근 본 매물·관심 목록에서 사용 |
+| **Map** | Component | RoomCard | `src/features/map/components/RoomCard.tsx` | 매물 카드. type(standard/map) · rating(standard에서 RatingBadge 표시). 지도·최근 본 매물·관심 목록에서 사용 |
 | **Map** | Component | MapFab | `src/features/map/components/MapFab.tsx` | 지도 원형 버튼. icon(favorite/nearby/myLocation) · state(default/active) |
 | **Map** | Component | ViewSwitchFab | `src/features/map/components/ViewSwitchFab.tsx` | 지도·리뷰 보기 전환 버튼. view(map/review) |
 | **Review** | Component | PriceBox | `src/features/review/components/PriceBox.tsx` | 리뷰 상세 가격 상자. price · maintenance |

@@ -9,7 +9,7 @@
  *   색은 Figma에서도 쓰는 곳(상태)마다 바꾸므로 쓰는 쪽에서 정합니다.
  *
  * @example
- * <JjinbbangFace name="good" type="fill" size={36} color={pendingColor.surface.positive} />
+ * <JjinbbangFace name="good" type="fill" size={36} color={color.surface.positive} />
  */
 import BadFill from '@/assets/icons/rating/bad-fill.svg';
 import Bad from '@/assets/icons/rating/bad.svg';
