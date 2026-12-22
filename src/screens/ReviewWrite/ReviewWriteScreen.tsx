@@ -7,7 +7,7 @@
  * - 이전 단계로 돌아가도 고른 값은 그대로 남습니다.
  *
  * 아직 만들지 않은 것 (아래 TODO)
- * - 1/6 집(지도·주소 검색), 3/6 금액 단계
+ * - 1/6 집(지도·주소 검색) 단계
  * - 후기 등록 API, 임시 저장·삭제, 등록 완료 화면(WRT-03)으로 이동
  */
 import { useState } from 'react';
@@ -25,19 +25,22 @@ import { useLeaveConfirm } from '@/shared/hooks/useLeaveConfirm';
 import { ExperienceStep } from './components/ExperienceStep';
 import { LeaveReviewDialog } from './components/LeaveReviewDialog';
 import { PeriodStep } from './components/PeriodStep';
+import { PriceStep } from './components/PriceStep';
 import { RecommendStep } from './components/RecommendStep';
 import { RoomStep } from './components/RoomStep';
+import { usePriceAverage } from './hooks/usePriceAverage';
 import { useReviewDraft } from './hooks/useReviewDraft';
 import { MIN_EXPERIENCE_ANSWERS } from './types/reviewDraft';
 
-type StepKey = 'room' | 'period' | 'experience' | 'recommend';
+type StepKey = 'room' | 'price' | 'period' | 'experience' | 'recommend';
 
 /** 화면정의서 기준 전체 단계 수 (집 · 방 정보 · 금액 · 거주 시기 · 살아보니 · 추천) */
 const TOTAL_STEPS = 6;
 
-// TODO: 1/6 집, 3/6 금액 단계를 만들면 이 목록에 넣습니다.
+// TODO: 1/6 집 단계를 만들면 이 목록 맨 앞에 넣습니다.
 const STEPS: { key: StepKey; number: number }[] = [
   { key: 'room', number: 2 },
+  { key: 'price', number: 3 },
   { key: 'period', number: 4 },
   { key: 'experience', number: 5 },
   { key: 'recommend', number: 6 },
@@ -46,6 +49,7 @@ const STEPS: { key: StepKey; number: number }[] = [
 export const ReviewWriteScreen = () => {
   const insets = useSafeAreaInsets();
   const { draft, experienceCount, update, setExperience } = useReviewDraft();
+  const priceAverage = usePriceAverage(draft.roomType);
   const [stepIndex, setStepIndex] = useState(0);
 
   const step = STEPS[stepIndex];
@@ -53,6 +57,7 @@ export const ReviewWriteScreen = () => {
 
   const canGoNext: Record<StepKey, boolean> = {
     room: draft.roomType !== undefined,
+    price: draft.prices[draft.rentType] !== undefined,
     period: draft.livingPeriod !== undefined,
     experience: experienceCount >= MIN_EXPERIENCE_ANSWERS,
     recommend: draft.rating !== undefined,
@@ -100,6 +105,9 @@ export const ReviewWriteScreen = () => {
       {/* 단계가 바뀌면 key로 스크롤을 맨 위로 되돌립니다. */}
       <ScrollView key={step.key} contentContainerClassName="px-16 pb-16 pt-8">
         {step.key === 'room' && <RoomStep draft={draft} onChange={update} />}
+        {step.key === 'price' && (
+          <PriceStep draft={draft} average={priceAverage} onChange={update} />
+        )}
         {step.key === 'period' && <PeriodStep draft={draft} onChange={update} />}
         {step.key === 'experience' && (
           <ExperienceStep draft={draft} selectedCount={experienceCount} onChange={setExperience} />

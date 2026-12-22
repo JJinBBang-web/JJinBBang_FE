@@ -14,8 +14,10 @@ import { useState } from 'react';
 import type { OxValue } from '@/features/review/components/OxQuestionRow';
 import type { ExperienceItem, ReviewDraft } from '@/screens/ReviewWrite/types/reviewDraft';
 
+const INITIAL_DRAFT: ReviewDraft = { rentType: 'monthly', prices: {}, experiences: {} };
+
 export const useReviewDraft = () => {
-  const [draft, setDraft] = useState<ReviewDraft>({ experiences: {} });
+  const [draft, setDraft] = useState<ReviewDraft>(INITIAL_DRAFT);
 
   const update = (values: Partial<Omit<ReviewDraft, 'experiences'>>) =>
     setDraft((prev) => ({ ...prev, ...values }));

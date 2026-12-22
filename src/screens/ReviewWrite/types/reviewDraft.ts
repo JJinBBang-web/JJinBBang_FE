@@ -4,6 +4,7 @@
  * @description 선택지 문구가 곧 저장 값입니다. API가 정해지면 서버 값으로 바꾸는 곳은 이 파일 한 곳입니다.
  */
 import type { OxValue } from '@/features/review/components/OxQuestionRow';
+import type { PriceByRentType, RentType } from '@/screens/ReviewWrite/types/price';
 import type { RatingType } from '@/shared/components/rating';
 
 export const ROOM_TYPES = ['원룸', '투룸', '오피스텔', '기타'] as const;
@@ -34,6 +35,10 @@ export type ReviewDraft = {
   roomType?: RoomType;
   floor?: Floor;
   roomSize?: RoomSize;
+  /** 금액 단계에서 고른 월세·전세 */
+  rentType: RentType;
+  /** 사용자가 다이얼이나 직접 입력으로 정한 금액만 들어 있습니다. 시작값(평균)은 넣지 않습니다. */
+  prices: Partial<PriceByRentType>;
   livingPeriod?: LivingPeriod;
   /** 고른 항목만 들어 있습니다. */
   experiences: Partial<Record<ExperienceItem, OxValue>>;
