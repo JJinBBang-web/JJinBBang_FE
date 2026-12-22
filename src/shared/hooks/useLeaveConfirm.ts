@@ -8,12 +8,11 @@
  *
  * @example
  * const leave = useLeaveConfirm(hasInput);
- * <Dialog
+ * <LeaveConfirmDialog
  *   isOpen={leave.isConfirmOpen}
  *   title="인증을 그만둘까요?"
- *   primary={{ text: '그만두기', onPress: leave.confirmLeave }}
- *   secondary={{ text: '닫기', onPress: leave.cancelLeave }}
- *   onClose={leave.cancelLeave}
+ *   onConfirm={leave.confirmLeave}
+ *   onCancel={leave.cancelLeave}
  * />
  * leave.leaveWithoutConfirm(() => router.replace('/welcome'));
  */

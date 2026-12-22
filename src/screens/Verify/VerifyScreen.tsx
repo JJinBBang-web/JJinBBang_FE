@@ -20,10 +20,10 @@ import { VerifyGuideSheet } from '@/features/verify/components/VerifyGuideSheet'
 import { type VerifyMethod, VerifyMethodTabs } from '@/features/verify/components/VerifyMethodTabs';
 import { AppBar } from '@/shared/components/AppBar';
 import { BottomCTA } from '@/shared/components/BottomCTA';
+import { LeaveConfirmDialog } from '@/shared/components/LeaveConfirmDialog';
 import { useLeaveConfirm } from '@/shared/hooks/useLeaveConfirm';
 
 import { CertificateForm } from './components/CertificateForm';
-import { LeaveVerifyDialog } from './components/LeaveVerifyDialog';
 import { WebmailForm } from './components/WebmailForm';
 import { useCertificateForm } from './hooks/useCertificateForm';
 import { useWebmailForm } from './hooks/useWebmailForm';
@@ -119,8 +119,9 @@ export const VerifyScreen = () => {
       />
 
       <VerifyGuideSheet isOpen={isGuideOpen} onClose={handleCloseGuide} />
-      <LeaveVerifyDialog
+      <LeaveConfirmDialog
         isOpen={isLeaveConfirmOpen}
+        title="인증을 그만둘까요?"
         onConfirm={handleConfirmLeave}
         onCancel={handleCancelLeave}
       />

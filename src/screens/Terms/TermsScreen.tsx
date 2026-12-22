@@ -19,9 +19,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TermsRow } from '@/features/auth/components/TermsRow';
 import { AppBar } from '@/shared/components/AppBar';
 import { BottomCTA } from '@/shared/components/BottomCTA';
+import { LeaveConfirmDialog } from '@/shared/components/LeaveConfirmDialog';
 import { useLeaveConfirm } from '@/shared/hooks/useLeaveConfirm';
 
-import { LeaveSignupDialog } from './components/LeaveSignupDialog';
 import { TermsDetailModal } from './components/TermsDetailModal';
 import { type Term, TERMS, useTermsAgreement } from './hooks/useTermsAgreement';
 
@@ -103,8 +103,9 @@ export const TermsScreen = () => {
         title={openedTerm?.detailTitle ?? ''}
         onClose={handleCloseDetail}
       />
-      <LeaveSignupDialog
+      <LeaveConfirmDialog
         isOpen={isLeaveConfirmOpen}
+        title="가입을 그만둘까요?"
         onConfirm={handleConfirmLeave}
         onCancel={handleCancelLeave}
       />
