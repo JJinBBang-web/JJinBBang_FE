@@ -3,8 +3,9 @@
  *
  * @description 신입생은 합격증, 재학생은 학교 웹메일로 인증합니다. 방식을 바꿔도 입력한 내용은 남아 있습니다.
  *
+ * 입력한 내용이 있는 채로 떠나려 하면 그만둘지 한 번 묻습니다.
+ *
  * 아직 연결하지 않은 것
- * - 이탈 확인 다이얼로그: 아래 TODO 자리에 연결합니다.
  * - 인증 신청·확인 API와 신청 완료 토스트: 아래 TODO 자리에 연결합니다.
  */
 import { useState } from 'react';
@@ -19,8 +20,10 @@ import { VerifyGuideSheet } from '@/features/verify/components/VerifyGuideSheet'
 import { type VerifyMethod, VerifyMethodTabs } from '@/features/verify/components/VerifyMethodTabs';
 import { AppBar } from '@/shared/components/AppBar';
 import { BottomCTA } from '@/shared/components/BottomCTA';
+import { useLeaveConfirm } from '@/shared/hooks/useLeaveConfirm';
 
 import { CertificateForm } from './components/CertificateForm';
+import { LeaveVerifyDialog } from './components/LeaveVerifyDialog';
 import { WebmailForm } from './components/WebmailForm';
 import { useCertificateForm } from './hooks/useCertificateForm';
 import { useWebmailForm } from './hooks/useWebmailForm';
@@ -51,9 +54,13 @@ export const VerifyScreen = () => {
   const isFreshman = method === 'freshman';
   const text = METHOD_TEXT[method];
   const { canSubmit } = isFreshman ? certificate : webmail;
+  const {
+    isConfirmOpen: isLeaveConfirmOpen,
+    confirmLeave: handleConfirmLeave,
+    cancelLeave: handleCancelLeave,
+  } = useLeaveConfirm(certificate.hasInput || webmail.hasInput);
 
   /** 주소로 바로 들어와 돌아갈 화면이 없으면 홈으로 갑니다. */
-  // TODO: 입력한 내용이 있으면 떠나기 전에 묻습니다.
   const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   const handleOpenGuide = () => setIsGuideOpen(true);
@@ -112,6 +119,11 @@ export const VerifyScreen = () => {
       />
 
       <VerifyGuideSheet isOpen={isGuideOpen} onClose={handleCloseGuide} />
+      <LeaveVerifyDialog
+        isOpen={isLeaveConfirmOpen}
+        onConfirm={handleConfirmLeave}
+        onCancel={handleCancelLeave}
+      />
     </KeyboardAvoidingView>
   );
 };

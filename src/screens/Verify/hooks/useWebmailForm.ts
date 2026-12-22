@@ -52,6 +52,8 @@ export const useWebmailForm = () => {
     code,
     codeError: isExpired ? ('expired' as const) : undefined,
     remainingSeconds,
+    /** 화면을 떠날 때 물어볼 만큼 입력한 내용이 있는지 */
+    hasInput: email !== '',
     canSubmit: isCodeRequested && !isExpired && code.length === VERIFY_CODE_LENGTH,
     changeEmail,
     changeCode: setCode,

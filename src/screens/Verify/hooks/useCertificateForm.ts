@@ -109,6 +109,8 @@ export const useCertificateForm = () => {
   return {
     file: pickedFile && toUploadedFile(pickedFile),
     errorMessage,
+    /** 화면을 떠날 때 물어볼 만큼 입력한 내용이 있는지 */
+    hasInput: pickedFile !== undefined,
     canSubmit: pickedFile !== undefined,
     takePhoto,
     pickFile,
