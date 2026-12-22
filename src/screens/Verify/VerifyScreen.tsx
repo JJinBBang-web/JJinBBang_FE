@@ -5,7 +5,7 @@
  *
  * 아직 연결하지 않은 것
  * - 상단 앱 바, 하단 버튼 영역, 이탈 확인 다이얼로그, 토스트: 공통 컴포넌트가 추가되면 넣습니다.
- * - 카메라·파일 선택, 인증 신청·확인 API: 아래 TODO 자리에 연결합니다.
+ * - 인증 신청·확인 API: 아래 TODO 자리에 연결합니다.
  */
 import { useState } from 'react';
 
@@ -53,12 +53,8 @@ export const VerifyScreen = () => {
   const handleCloseGuide = () => setIsGuideOpen(false);
   const handleOpenMailSite = () => Linking.openURL(MAIL_SITE_URL);
 
-  const handleTakePhoto = () => {
-    // TODO: 카메라 라이브러리를 추가한 뒤 찍은 사진을 certificate.selectFile로 넘깁니다.
-  };
-  const handlePickFile = () => {
-    // TODO: 파일 선택 라이브러리를 추가한 뒤 고른 파일을 certificate.selectFile로 넘깁니다.
-  };
+  const handleTakePhoto = () => certificate.takePhoto();
+  const handlePickFile = () => certificate.pickFile();
   const handleRemoveFile = () => certificate.removeFile();
   const handleSubmit = () => {
     // TODO: 신입생은 합격증 업로드 API, 재학생은 인증번호 확인 API를 연결합니다.
