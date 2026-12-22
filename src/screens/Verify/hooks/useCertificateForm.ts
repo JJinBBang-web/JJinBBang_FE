@@ -2,12 +2,15 @@
  * useCertificateForm - 신입생 인증(합격증) 입력 상태
  *
  * @description 카메라로 찍거나 파일에서 고른 합격증의 형식과 용량을 검사하고, 통과한 파일만 보관합니다.
+ * 파일을 고르면 화면 읽기 프로그램에 「파일 {파일명} 선택됨」을 알립니다.
  *
  * @example
  * const certificate = useCertificateForm();
  * <FileUpload onPressCamera={certificate.takePhoto} onPressPick={certificate.pickFile} ... />
  */
 import { useState } from 'react';
+
+import { AccessibilityInfo } from 'react-native';
 
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
@@ -91,7 +94,12 @@ export const useCertificateForm = () => {
     }
     const fileError = getFileError(result.file);
     setErrorMessage(fileError);
-    setPickedFile(fileError ? undefined : result.file);
+    if (fileError) {
+      setPickedFile(undefined);
+      return;
+    }
+    setPickedFile(result.file);
+    AccessibilityInfo.announceForAccessibility(`파일 ${result.file.name} 선택됨`);
   };
 
   const takePhoto = async () => applyPickResult(await takePhotoAsync());

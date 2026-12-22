@@ -76,7 +76,7 @@ const UploadedFileCard = (props: UploadedFileCardProps) => {
 
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="파일 삭제"
+        accessibilityLabel="선택한 파일 삭제"
         onPress={onRemove}
         className="h-[44px] w-[44px] items-center justify-center"
       >
