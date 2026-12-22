@@ -83,7 +83,7 @@ export const VerifyScreen = () => {
           </View>
 
           <View className="gap-24">
-            <VerifyMethodTabs selectedMethod={method} onSelect={setMethod} />
+            <VerifyMethodTabs value={method} onChange={setMethod} />
             {isFreshman ? (
               <CertificateForm
                 file={certificate.file}
