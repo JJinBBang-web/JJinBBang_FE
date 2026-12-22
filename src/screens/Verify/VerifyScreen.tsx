@@ -4,18 +4,21 @@
  * @description 신입생은 합격증, 재학생은 학교 웹메일로 인증합니다. 방식을 바꿔도 입력한 내용은 남아 있습니다.
  *
  * 아직 연결하지 않은 것
- * - 상단 앱 바, 하단 버튼 영역, 이탈 확인 다이얼로그, 토스트: 공통 컴포넌트가 추가되면 넣습니다.
- * - 인증 신청·확인 API: 아래 TODO 자리에 연결합니다.
+ * - 이탈 확인 다이얼로그: 아래 TODO 자리에 연결합니다.
+ * - 인증 신청·확인 API와 신청 완료 토스트: 아래 TODO 자리에 연결합니다.
  */
 import { useState } from 'react';
 
 import { KeyboardAvoidingView, Linking, Platform, ScrollView, Text, View } from 'react-native';
 
+import { router } from 'expo-router';
+
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { VerifyGuideSheet } from '@/features/verify/components/VerifyGuideSheet';
 import { type VerifyMethod, VerifyMethodTabs } from '@/features/verify/components/VerifyMethodTabs';
-import { Button } from '@/shared/components/Button';
+import { AppBar } from '@/shared/components/AppBar';
+import { BottomCTA } from '@/shared/components/BottomCTA';
 
 import { CertificateForm } from './components/CertificateForm';
 import { WebmailForm } from './components/WebmailForm';
@@ -49,6 +52,10 @@ export const VerifyScreen = () => {
   const text = METHOD_TEXT[method];
   const { canSubmit } = isFreshman ? certificate : webmail;
 
+  /** 주소로 바로 들어와 돌아갈 화면이 없으면 홈으로 갑니다. */
+  // TODO: 입력한 내용이 있으면 떠나기 전에 묻습니다.
+  const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
+
   const handleOpenGuide = () => setIsGuideOpen(true);
   const handleCloseGuide = () => setIsGuideOpen(false);
   const handleOpenMailSite = () => Linking.openURL(MAIL_SITE_URL);
@@ -58,6 +65,7 @@ export const VerifyScreen = () => {
   const handleRemoveFile = () => certificate.removeFile();
   const handleSubmit = () => {
     // TODO: 신입생은 합격증 업로드 API, 재학생은 인증번호 확인 API를 연결합니다.
+    // 성공하면 신청 완료 토스트를 띄우고 이전 화면으로 돌아갑니다.
   };
 
   return (
@@ -66,8 +74,7 @@ export const VerifyScreen = () => {
       className="flex-1 bg-surface-white"
       style={{ paddingTop: insets.top }}
     >
-      {/* TODO: 공통 앱 바("학교 인증", 뒤로 가기)가 들어갈 자리 */}
-      <View className="h-[56px]" />
+      <AppBar depth="2+" titleAlign="center" title="학교 인증" onPressBack={handleBack} />
 
       <ScrollView keyboardShouldPersistTaps="handled">
         <View className="gap-32 px-16 pb-24 pt-16">
@@ -96,16 +103,13 @@ export const VerifyScreen = () => {
         </View>
       </ScrollView>
 
-      <View className="px-16 pt-12" style={{ paddingBottom: insets.bottom + 12 }}>
-        <Button
-          size="xlarge"
-          type="primary"
-          text={text.submit}
-          state={canSubmit ? 'default' : 'disabled'}
-          onPress={handleSubmit}
-          className="w-full"
-        />
-      </View>
+      <BottomCTA
+        primary={{
+          text: text.submit,
+          state: canSubmit ? 'default' : 'disabled',
+          onPress: handleSubmit,
+        }}
+      />
 
       <VerifyGuideSheet isOpen={isGuideOpen} onClose={handleCloseGuide} />
     </KeyboardAvoidingView>
