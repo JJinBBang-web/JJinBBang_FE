@@ -35,6 +35,7 @@ export const ProgressHeader = (props: ProgressHeaderProps) => {
 
       <View
         accessibilityRole="progressbar"
+        accessibilityLabel={`${total}단계 중 ${step}단계`}
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={step}
