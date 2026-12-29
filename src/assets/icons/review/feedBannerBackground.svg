@@ -1,0 +1,9 @@
+<svg width="146" height="146" viewBox="0 0 146 146" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="73" cy="73" r="73" fill="url(#feedBannerBackground)"/>
+<defs>
+<linearGradient id="feedBannerBackground" x1="73" y1="0" x2="73" y2="146" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FDE6D8"/>
+<stop offset="1" stop-color="#FFE1CF" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
