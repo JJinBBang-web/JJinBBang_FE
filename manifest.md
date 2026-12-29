@@ -79,6 +79,11 @@
 | **Map** | Component | RoomCard | `src/features/map/components/RoomCard.tsx` | 매물 카드. type(standard/map) · rating(standard에서 RatingBadge 표시). 지도·최근 본 매물·관심 목록에서 사용 |
 | **Map** | Component | MapFab | `src/features/map/components/MapFab.tsx` | 지도 원형 버튼. icon(favorite/nearby/myLocation) · state(default/active) |
 | **Map** | Component | ViewSwitchFab | `src/features/map/components/ViewSwitchFab.tsx` | 지도·리뷰 보기 전환 버튼. view(map/review) |
+| **Map** | Component | KakaoMapView | `src/features/map/components/KakaoMapView.tsx` | 카카오맵 지도(앱은 WebView, 웹은 `KakaoMapView.web.tsx`의 iframe). initialCamera · markers · onViewChange · onPressMarker · onPressMap · onSearchResult, ref로 moveTo/setMyLocation/search |
+| **Map** | Component | MapLoadError | `src/features/map/components/MapLoadError.tsx` | 지도를 띄우지 못했을 때 안내. KakaoMapView 안에서만 사용 |
+| **Map** | Hook | useKakaoMap | `src/features/map/hooks/useKakaoMap.ts` | 지도 문서와 앱의 메시지 연결, 마커 전달, 다시 불러오기. KakaoMapView(앱·웹) 공용 |
+| **Map** | Util | kakaoMapHtml | `src/features/map/utils/kakaoMapHtml.ts` | 지도 문서 HTML 생성과 메시지 변환. 등록 도메인 `KAKAO_MAP_BASE_URL`. 지도 위 마커 모양은 여기서 HTML로 그림 |
+| **Map** | Type | kakaoMap | `src/features/map/types/kakaoMap.ts` | 지도 좌표·영역·마커·메시지 타입 |
 | **Review** | Component | PriceBox | `src/features/review/components/PriceBox.tsx` | 리뷰 상세 가격 상자. price · maintenance |
 | **Review** | Component | LocationInfo | `src/features/review/components/LocationInfo.tsx` | 리뷰 상세 주소와 지도. address · map |
 | **Content** | Component | ContentThumbnail | `src/features/content/components/ContentThumbnail.tsx` | 콘텐츠 탭 상단 배너. image · category · title · page · total |
@@ -117,6 +122,7 @@
 | 소속 화면 | 종류 | 이름 | 파일 경로 | 역할 및 설계 의도 |
 | :--- | :--- | :--- | :--- | :--- |
 | **Main** | Screen | MainScreen | `src/screens/Main/MainScreen.tsx` | 홈 탭 진입 화면 ([상세](./src/screens/Main/README.md)) |
+| **Map** | Screen | MapScreen | `src/screens/Map/MapScreen.tsx` | 지도에서 매물 찾기(`/map`, 홈 탭) ([상세](./src/screens/Map/README.md)) |
 | **HeartList** | Screen | HeartListScreen | `src/screens/HeartList/HeartListScreen.tsx` | 관심 목록 탭 진입 화면 ([상세](./src/screens/HeartList/README.md)) |
 | **Review** | Screen | ReviewScreen | `src/screens/Review/ReviewScreen.tsx` | 리뷰 탭 진입 화면 ([상세](./src/screens/Review/README.md)) |
 | **Review** | Component | LockedReviews | `src/screens/Review/components/LockedReviews.tsx` | 미인증 사용자용 흐린 리뷰 + 인증 유도 카드 |

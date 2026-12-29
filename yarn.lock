@@ -1039,17 +1039,17 @@
     resolve-from "^5.0.0"
     semver "^7.6.0"
 
-"@expo/image-utils@^0.8.12":
-  version "0.8.12"
-  resolved "https://registry.npmjs.org/@expo/image-utils/-/image-utils-0.8.12.tgz"
-  integrity sha512-3KguH7kyKqq7pNwLb9j6BBdD/bjmNwXZG/HPWT6GWIXbwrvAJt2JNyYTP5agWJ8jbbuys1yuCzmkX+TU6rmI7A==
+"@expo/image-utils@^0.8.12", "@expo/image-utils@^0.8.17":
+  version "0.8.17"
+  resolved "https://registry.npmjs.org/@expo/image-utils/-/image-utils-0.8.17.tgz"
+  integrity sha512-1eVrX6FFkPNl9DJNiw3Gjsf6PtG7HttbapEVvcROVrA9PCMikujOJWWHDYKGptmKoVIIVajFZE8UHGHUb3mPug==
   dependencies:
+    "@expo/require-utils" "^55.0.8"
     "@expo/spawn-async" "^1.7.2"
     chalk "^4.0.0"
     getenv "^2.0.0"
     jimp-compact "0.16.1"
     parse-png "^2.1.0"
-    resolve-from "^5.0.0"
     semver "^7.6.0"
 
 "@expo/json-file@^10.0.12", "@expo/json-file@~10.0.12":
@@ -1177,10 +1177,10 @@
     semver "^7.6.0"
     xml2js "0.6.0"
 
-"@expo/require-utils@^55.0.3":
-  version "55.0.3"
-  resolved "https://registry.npmjs.org/@expo/require-utils/-/require-utils-55.0.3.tgz"
-  integrity sha512-TS1m5tW45q4zoaTlt6DwmdYHxvFTIxoLrTHKOFrIirHIqIXnHCzpceg8wumiBi+ZXSaGY2gobTbfv+WVhJY6Fw==
+"@expo/require-utils@^55.0.3", "@expo/require-utils@^55.0.8":
+  version "55.0.8"
+  resolved "https://registry.npmjs.org/@expo/require-utils/-/require-utils-55.0.8.tgz"
+  integrity sha512-DDS5R67iz2SJwncbpcUMHtnsq31dSfllhaEncKxGlK0/ewgc2CaXUCkDA2AumfT7ubnSXiPkU9Gn8v2xCrvj+A==
   dependencies:
     "@babel/code-frame" "^7.20.0"
     "@babel/core" "^7.25.2"
@@ -3674,6 +3674,13 @@ expo-linking@^55.0.8, expo-linking@~55.0.17:
     expo-constants "~55.0.17"
     invariant "^2.2.4"
 
+expo-location@~55.1.4:
+  version "55.1.15"
+  resolved "https://registry.npmjs.org/expo-location/-/expo-location-55.1.15.tgz"
+  integrity sha512-4wTDpVZg2/ZH4FnLkobY+PeIrfPz0uFTQqx7LIkxgviucNcRUPGstODBd+XRBOd8mIU1tN1vf6TSs8qEzOOJAw==
+  dependencies:
+    "@expo/image-utils" "^0.8.17"
+
 expo-modules-autolinking@55.0.11:
   version "55.0.11"
   resolved "https://registry.npmjs.org/expo-modules-autolinking/-/expo-modules-autolinking-55.0.11.tgz"
@@ -4291,7 +4298,7 @@ internal-slot@^1.1.0:
     hasown "^2.0.2"
     side-channel "^1.1.0"
 
-invariant@^2.2.4:
+invariant@^2.2.4, invariant@2.2.4:
   version "2.2.4"
   resolved "https://registry.npmjs.org/invariant/-/invariant-2.2.4.tgz"
   integrity sha512-phJfQVBuaJM5raOpJjSfkiD6BpbCE4Ns//LaXl6wGYtUBY83nWS6Rf9tXm2e8VaK60JEjYldbPif/A2B1C2gNA==
@@ -5906,6 +5913,14 @@ react-native-web@*, react-native-web@^0.21.0:
     nullthrows "^1.1.1"
     postcss-value-parser "^4.2.0"
     styleq "^0.1.3"
+
+react-native-webview@*, react-native-webview@13.16.0:
+  version "13.16.0"
+  resolved "https://registry.npmjs.org/react-native-webview/-/react-native-webview-13.16.0.tgz"
+  integrity sha512-Nh13xKZWW35C0dbOskD7OX01nQQavOzHbCw9XoZmar4eXCo7AvrYJ0jlUfRVVIJzqINxHlpECYLdmAdFsl9xDA==
+  dependencies:
+    escape-string-regexp "^4.0.0"
+    invariant "2.2.4"
 
 react-native-worklets@>=0.7.0, react-native-worklets@0.7.2:
   version "0.7.2"
