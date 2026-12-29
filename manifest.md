@@ -26,14 +26,15 @@
 | **Component** | RatingBadge | `src/shared/components/RatingBadge.tsx` | 평가 뱃지(Figma ratingBadge). rating(good/neutral/bad, 문구는 평가에 맞게 자동) · size(S 높이 26 / M 33, 기본 S). 읽기 전용 알약. 평가를 고르는 버튼은 RatingOption |
 | **Component** | CountBadge | `src/shared/components/CountBadge.tsx` | 개수 배지(Figma Count badge, 주황 원형 16). `max` 초과 시 `99+`. `placement="icon"`이면 배지 왼쪽 끝을 아이콘 오른쪽 끝에서 7 안쪽 · 위로 4에 놓음(한 자리 오른쪽 9, `99+` 약 18 나옴. Figma 가이드 4/14와 달라 확인 필요) |
 | **Component** | DotBadge | `src/shared/components/DotBadge.tsx` | 점 뱃지(Figma Dot badge, 6×6 주황 점 + 흰 테두리). `placement`(text · button · circle)로 Figma 가이드 위치 |
-| **Component** | RatingOption | `src/shared/components/RatingOption.tsx` | 3단계 평가 선택 버튼 104×100 (Figma ratingOption). type(good/neutral/bad) · state(default/pressed/selected/disabled). role=radio, 누름은 자동 |
+| **Component** | RatingOption | `src/shared/components/RatingOption.tsx` | 3단계 평가 선택 버튼 104×100 (Figma ratingOption). type(good/neutral/bad) · state(default/pressed/selected/disabled) · layout(fixed 104×100 / fill 너비 채움·높이 88). role=radio, 누름은 자동 |
 | **Component** | JjinbbangFace | `src/shared/components/JjinbbangFace.tsx` | 찐빵 얼굴 평가 아이콘 (Figma jjinbbangFace). name(good/neutral/bad) · type(default 외곽선 / fill 채움+흰 표정) · size · color |
 | **Helper** | rating | `src/shared/components/rating.ts` | 평가 공용 값. `RatingType` · `RATING_LABEL`(문구) |
 | **Component** | SearchBar | `src/shared/components/SearchBar.tsx` | 검색창(Figma search bar 10개 variant). barStyle(pill/box, Figma `style`) · size(large/medium) · state(default/focused/filled/result). default·result는 눌러서 이동하는 안내 문구형, focused·filled는 입력창 + 최근·추천 검색어 패널(Chip). 입력 화면으로 바꿀 때는 autoFocus 필요 |
 | **Component** | SegmentControl | `src/shared/components/SegmentControl.tsx` | 같은 화면에서 보기만 바꾸는 알약 선택(Figma segmentedControl). items(2~3개, 타입으로 제한) / value / onChange. size(medium 40 · small 34, 기본 medium) · width(full 균등 분할 · hug 글자 폭, 기본 full). 페이지·목록을 나눌 땐 TabBar |
-| **Component** | Tooltip | `src/shared/components/Tooltip.tsx` | 검정 말풍선(말꼬리 아래 가운데). text · highlightText · onClose |
+| **Component** | Tooltip | `src/shared/components/Tooltip.tsx` | 말풍선. arrow(bottom-center/right) · surface(black/white) · text · highlightText · trailingText · onClose |
 | **Asset** | Rating Icons | `src/assets/icons/rating/` | 찐빵 얼굴 6개(good/neutral/bad × 외곽선/fill, currentColor, fill의 표정은 흰색). JjinbbangFace에서 사용 |
-| **Asset** | Shared Icons | `src/assets/icons/shared/` | 시스템 아이콘에 없는 공용 도형. tooltipTail(툴팁 말꼬리) · logoJjinbbang(App bar 찐빵 로고, 브랜드 색 고정) |
+| **Asset** | Shared Icons | `src/assets/icons/shared/` | 시스템 아이콘에 없는 공용 도형. tooltipTail · tooltipTailRight(툴팁 말꼬리) · logoJjinbbang(App bar 찐빵 로고, 브랜드 색 고정) |
+| **Asset** | Review Icons | `src/assets/icons/review/` | 리뷰 탭 전용 그림. feedBannerBackground · feedBannerBubble(FeedBanner), lockBackground · lockDocument(인증 유도 카드) |
 | **Asset** | Map Icons | `src/assets/icons/map/` | 지도 전용 아이콘(현재 위치, 가격 마커 꼬리). 통합 아이콘 세트에 없는 것만 둠 |
 | **Component** | BottomCTA | `src/shared/components/BottomCTA.tsx` | 화면 하단 고정 버튼 영역. layout(single/horizontal/vertical) · primary · secondary · safeArea |
 | **Component** | Dialog | `src/shared/components/Dialog.tsx` | 화면 중앙 팝업(딤 포함). layout(horizontal/vertical) · title · description · primary · secondary · isOpen · onClose |
@@ -78,18 +79,24 @@
 | **Map** | Component | RoomCard | `src/features/map/components/RoomCard.tsx` | 매물 카드. type(standard/map) · rating(standard에서 RatingBadge 표시). 지도·최근 본 매물·관심 목록에서 사용 |
 | **Map** | Component | MapFab | `src/features/map/components/MapFab.tsx` | 지도 원형 버튼. icon(favorite/nearby/myLocation) · state(default/active) |
 | **Map** | Component | ViewSwitchFab | `src/features/map/components/ViewSwitchFab.tsx` | 지도·리뷰 보기 전환 버튼. view(map/review) |
+| **Map** | Component | KakaoMapView | `src/features/map/components/KakaoMapView.tsx` | 카카오맵 지도(앱은 WebView, 웹은 `KakaoMapView.web.tsx`의 iframe). initialCamera · markers · onViewChange · onPressMarker · onPressMap · onSearchResult, ref로 moveTo/setMyLocation/search |
+| **Map** | Component | MapLoadError | `src/features/map/components/MapLoadError.tsx` | 지도를 띄우지 못했을 때 안내. KakaoMapView 안에서만 사용 |
+| **Map** | Hook | useKakaoMap | `src/features/map/hooks/useKakaoMap.ts` | 지도 문서와 앱의 메시지 연결, 마커 전달, 다시 불러오기. KakaoMapView(앱·웹) 공용 |
+| **Map** | Util | kakaoMapHtml | `src/features/map/utils/kakaoMapHtml.ts` | 지도 문서 HTML 생성과 메시지 변환. 등록 도메인 `KAKAO_MAP_BASE_URL`. 지도 위 마커 모양은 여기서 HTML로 그림 |
+| **Map** | Type | kakaoMap | `src/features/map/types/kakaoMap.ts` | 지도 좌표·영역·마커·메시지 타입 |
 | **Review** | Component | PriceBox | `src/features/review/components/PriceBox.tsx` | 리뷰 상세 가격 상자. price · maintenance |
 | **Review** | Component | LocationInfo | `src/features/review/components/LocationInfo.tsx` | 리뷰 상세 주소와 지도. address · map |
 | **Content** | Component | ContentThumbnail | `src/features/content/components/ContentThumbnail.tsx` | 콘텐츠 탭 상단 배너. image · category · title · page · total |
 | **Content** | Component | TipBox | `src/features/content/components/TipBox.tsx` | 콘텐츠 본문 꿀팁 상자. title · content |
 | **Content** | Component | ActionBar | `src/features/content/components/ActionBar.tsx` | 콘텐츠 상세 하단 공유·좋아요. like(on/off) · likeCount |
-| **Content** | Component | ContentCard | `src/features/content/components/ContentCard.tsx` | 콘텐츠 카드. category · title · date · views · likes |
+| **Content** | Component | ContentCard | `src/features/content/components/ContentCard.tsx` | 콘텐츠 카드. size(large/small) · category · title · date · views · likes |
 | **Auth** | Component | LoginBottomSheet | `src/features/auth/components/LoginBottomSheet.tsx` | 로그인이 필요할 때 올라오는 시트. isOpen · onClose · onPressKakaoLogin |
 | **Auth** | Component | TermsRow | `src/features/auth/components/TermsRow.tsx` | 약관 동의 한 줄. type(all/item) · label · isAgreed · onToggle · onPressDetail |
 | **Profile** | Component | ProfileHeader | `src/features/profile/components/ProfileHeader.tsx` | MY 화면 맨 위 내 정보. nickname · email · verifyChip |
 | **Profile** | Component | VerifyChip | `src/features/profile/components/VerifyChip.tsx` | 학교 인증 여부 표시. status(unverified/reviewing/verified) · label |
 | **Profile** | Component | ActivitySummary | `src/features/profile/components/ActivitySummary.tsx` | 내 활동 숫자(리뷰·좋아요·조회) |
 | **Profile** | Component | BenefitCard | `src/features/profile/components/BenefitCard.tsx` | 로그인 혜택 한 줄. icon · title · description |
+| **Review** | Component | FeedBanner | `src/features/review/components/FeedBanner.tsx` | 리뷰 피드 배너(Figma feedBanner). type: 맨 위 ask → thanks / 중간 rate → submit → write, resume(이어 쓰기). type마다 필요한 props가 다름 |
 | **Review** | Component | ReviewCard | `src/features/review/components/ReviewCard.tsx` | 리뷰 피드 카드(Figma reviewCard). rating · verifiedLabel · time · address · title · description · photoUrls(0장 숨김 / 2장 이상 +N) · viewCount · likeCount(0이면 숨김) · isBlurred(미인증 사용자에게 본문 블러, expo-blur) · onPress · onPressMap |
 | **Review** | Component | ReviewRow | `src/features/review/components/ReviewRow.tsx` | 리뷰 피드 후기 한 줄(Figma 리뷰/후기 행). rating · verifiedLabel · time · address · title · description · photoUrls(0장 none / 1장 single / 2장 이상 +N) · viewCount · likeCount(0이면 숨김) · onPressMap |
 | **Review** | Component | WriteFab | `src/features/review/components/WriteFab.tsx` | 후기 쓰기 떠 있는 버튼. 위치는 화면에서 |
@@ -115,9 +122,19 @@
 | 소속 화면 | 종류 | 이름 | 파일 경로 | 역할 및 설계 의도 |
 | :--- | :--- | :--- | :--- | :--- |
 | **Main** | Screen | MainScreen | `src/screens/Main/MainScreen.tsx` | 홈 탭 진입 화면 ([상세](./src/screens/Main/README.md)) |
+| **Map** | Screen | MapScreen | `src/screens/Map/MapScreen.tsx` | 지도에서 매물 찾기(`/map`, 홈 탭) ([상세](./src/screens/Map/README.md)) |
 | **HeartList** | Screen | HeartListScreen | `src/screens/HeartList/HeartListScreen.tsx` | 관심 목록 탭 진입 화면 ([상세](./src/screens/HeartList/README.md)) |
 | **Review** | Screen | ReviewScreen | `src/screens/Review/ReviewScreen.tsx` | 리뷰 탭 진입 화면 ([상세](./src/screens/Review/README.md)) |
+| **Review** | Component | LockedReviews | `src/screens/Review/components/LockedReviews.tsx` | 미인증 사용자용 흐린 리뷰 + 인증 유도 카드 |
+| **Review** | Component | VerifyPromptCard | `src/screens/Review/components/VerifyPromptCard.tsx` | 학교 인증 유도 카드. onPressVerify |
+| **Review** | Component | RoomTypeSheet | `src/screens/Review/components/RoomTypeSheet.tsx` | 후기 쓸 방 유형 고르기. isOpen · onClose · onSelect |
+| **Review** | Hook | useReviewFeed | `src/screens/Review/hooks/useReviewFeed.ts` | 리뷰 목록·인증 여부·쓰던 후기 (임시 데이터) |
+| **Review** | Hook | useMiddleBanner | `src/screens/Review/hooks/useMiddleBanner.ts` | 피드 중간 배너 단계 |
 | **Content** | Screen | ContentScreen | `src/screens/Content/ContentScreen.tsx` | 콘텐츠 탭 진입 화면 ([상세](./src/screens/Content/README.md)) |
+| **Content** | Hook | useContentFeed | `src/screens/Content/hooks/useContentFeed.ts` | 상단 배너·카테고리별 콘텐츠 목록 (임시 데이터) |
+| **ContentDetail** | Screen | ContentDetailScreen | `src/screens/ContentDetail/ContentDetailScreen.tsx` | 콘텐츠 상세 화면. contentId ([상세](./src/screens/ContentDetail/README.md)) |
+| **ContentDetail** | Component | ArticleBody | `src/screens/ContentDetail/components/ArticleBody.tsx` | 본문 블록(문단·소제목·목록·이미지·꿀팁) 나열. blocks |
+| **ContentDetail** | Hook | useContentDetail | `src/screens/ContentDetail/hooks/useContentDetail.ts` | 콘텐츠 본문·추천 글 (임시 데이터) |
 | **MyPage** | Screen | MyPageScreen | `src/screens/MyPage/MyPageScreen.tsx` | MY 탭 진입 화면 ([상세](./src/screens/MyPage/README.md)) |
 
 ---

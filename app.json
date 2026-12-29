@@ -27,7 +27,13 @@
       "favicon": "./src/assets/icons/favicon.png"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "내 주변 매물을 지도에서 보여 드리기 위해 현재 위치를 사용합니다."
+        }
+      ]
     ]
   }
 }

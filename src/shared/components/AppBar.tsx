@@ -92,11 +92,14 @@ export const AppBar = (props: AppBarProps) => {
     <View
       className={`h-[56px] flex-row items-center gap-8 bg-background-white px-16 ${className}`}
     >
-      <View style={{ minWidth: sideMinWidth }}>
-        <View className="flex-row items-center self-start" onLayout={handleLayout('leading')}>
-          {leadingContent}
+      {/* 왼쪽이 비면 간격 8이 남지 않게 자리를 없앱니다. 가운데 정렬은 양옆 너비를 맞춰야 해서 남겨 둡니다. */}
+      {leadingContent || isCenter ? (
+        <View style={{ minWidth: sideMinWidth }}>
+          <View className="flex-row items-center self-start" onLayout={handleLayout('leading')}>
+            {leadingContent}
+          </View>
         </View>
-      </View>
+      ) : null}
       <View className="flex-1 flex-row items-center">
         {title ? (
           <Text
