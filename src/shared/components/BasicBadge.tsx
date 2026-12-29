@@ -14,7 +14,7 @@
  *   간격은 쓰는 쪽에서 `flex-row flex-wrap gap-4`로 감싸 주세요.
  * - 글자 폭만큼만 차지합니다(`self-start`). 배치용 `className`은 받지 않으니, 위치는 감싸는 쪽에서 정해 주세요.
  *
- * 후기의 평가(좋아요 · 보통이에요 · 별로예요)를 보여줄 때는 `RatingBadge`를 씁니다.
+ * 후기의 평가(추천해요 · 보통이에요 · 비추천해요)를 보여줄 때는 `RatingBadge`를 씁니다.
  *
  * @example
  * <BasicBadge label="신규" />
