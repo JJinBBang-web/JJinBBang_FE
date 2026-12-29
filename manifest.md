@@ -84,7 +84,7 @@
 | **Content** | Component | ContentThumbnail | `src/features/content/components/ContentThumbnail.tsx` | 콘텐츠 탭 상단 배너. image · category · title · page · total |
 | **Content** | Component | TipBox | `src/features/content/components/TipBox.tsx` | 콘텐츠 본문 꿀팁 상자. title · content |
 | **Content** | Component | ActionBar | `src/features/content/components/ActionBar.tsx` | 콘텐츠 상세 하단 공유·좋아요. like(on/off) · likeCount |
-| **Content** | Component | ContentCard | `src/features/content/components/ContentCard.tsx` | 콘텐츠 카드. category · title · date · views · likes |
+| **Content** | Component | ContentCard | `src/features/content/components/ContentCard.tsx` | 콘텐츠 카드. size(large/small) · category · title · date · views · likes |
 | **Auth** | Component | LoginBottomSheet | `src/features/auth/components/LoginBottomSheet.tsx` | 로그인이 필요할 때 올라오는 시트. isOpen · onClose · onPressKakaoLogin |
 | **Auth** | Component | TermsRow | `src/features/auth/components/TermsRow.tsx` | 약관 동의 한 줄. type(all/item) · label · isAgreed · onToggle · onPressDetail |
 | **Profile** | Component | ProfileHeader | `src/features/profile/components/ProfileHeader.tsx` | MY 화면 맨 위 내 정보. nickname · email · verifyChip |
@@ -125,6 +125,10 @@
 | **Review** | Hook | useReviewFeed | `src/screens/Review/hooks/useReviewFeed.ts` | 리뷰 목록·인증 여부·쓰던 후기 (임시 데이터) |
 | **Review** | Hook | useMiddleBanner | `src/screens/Review/hooks/useMiddleBanner.ts` | 피드 중간 배너 단계 |
 | **Content** | Screen | ContentScreen | `src/screens/Content/ContentScreen.tsx` | 콘텐츠 탭 진입 화면 ([상세](./src/screens/Content/README.md)) |
+| **Content** | Hook | useContentFeed | `src/screens/Content/hooks/useContentFeed.ts` | 상단 배너·카테고리별 콘텐츠 목록 (임시 데이터) |
+| **ContentDetail** | Screen | ContentDetailScreen | `src/screens/ContentDetail/ContentDetailScreen.tsx` | 콘텐츠 상세 화면. contentId ([상세](./src/screens/ContentDetail/README.md)) |
+| **ContentDetail** | Component | ArticleBody | `src/screens/ContentDetail/components/ArticleBody.tsx` | 본문 블록(문단·소제목·목록·이미지·꿀팁) 나열. blocks |
+| **ContentDetail** | Hook | useContentDetail | `src/screens/ContentDetail/hooks/useContentDetail.ts` | 콘텐츠 본문·추천 글 (임시 데이터) |
 | **MyPage** | Screen | MyPageScreen | `src/screens/MyPage/MyPageScreen.tsx` | MY 탭 진입 화면 ([상세](./src/screens/MyPage/README.md)) |
 
 ---
