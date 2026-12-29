@@ -2,7 +2,7 @@
  * RatingBadge - 평가 뱃지 (Figma: 03 Component/badge/ratingBadge)
  *
  * @description 후기에서 고른 평가 하나를 보여주는 읽기 전용 알약입니다. props 이름과 값은 Figma variant를 그대로 씁니다.
- * - rating: good(좋아요) / neutral(보통이에요) / bad(별로예요). 문구는 평가에 맞게 정해지므로 `label`은 받지 않습니다.
+ * - rating: good(추천해요) / neutral(보통이에요) / bad(비추천해요). 문구는 평가에 맞게 정해지므로 `label`은 받지 않습니다.
  * - size: S(카드, 글자 12, 높이 26) / M(상세, 글자 14, 높이 33). 기본 S
  * - 여러 개를 나란히 놓을 때는 쓰는 쪽에서 `flex-row` 간격을 정해 주세요.
  * - 글자 폭만큼만 차지합니다(`self-start`). 배치용 `className`은 받지 않으니, 위치는 감싸는 쪽에서 정해 주세요.
