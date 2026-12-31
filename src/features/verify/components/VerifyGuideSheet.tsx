@@ -53,7 +53,7 @@ export const VerifyGuideSheet = (props: VerifyGuideSheetProps) => {
       isOpen={isOpen}
       onClose={onClose}
       title="올리기 전에 확인해 주세요"
-      subtitle="세 가지만 지키면 바로 인증돼요"
+      subtitle="아래 기준에 맞게 올려 주시면 확인 후 인증해 드려요"
       footer={<BottomSheetButton primary={{ text: '확인', onPress: onClose }} />}
     >
       <View className="gap-12 px-16 py-10">
