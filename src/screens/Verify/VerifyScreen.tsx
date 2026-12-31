@@ -4,6 +4,7 @@
  * @description 신입생은 합격증, 재학생은 학교 웹메일로 인증합니다. 방식을 바꿔도 입력한 내용은 남아 있습니다.
  *
  * 입력한 내용이 있는 채로 떠나려 하면 그만둘지 한 번 묻습니다.
+ * 제출하면 신입생은 「확인 중」, 재학생은 「인증 완료」 상태가 되고 이전 화면으로 돌아갑니다.
  *
  * 아직 연결하지 않은 것
  * - 인증 신청·확인 API와 신청 완료 토스트: 아래 TODO 자리에 연결합니다.
@@ -16,6 +17,7 @@ import { router } from 'expo-router';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useSessionStore } from '@/features/auth/store/useSessionStore';
 import { VerifyGuideSheet } from '@/features/verify/components/VerifyGuideSheet';
 import { type VerifyMethod, VerifyMethodTabs } from '@/features/verify/components/VerifyMethodTabs';
 import { AppBar } from '@/shared/components/AppBar';
@@ -43,6 +45,8 @@ const METHOD_TEXT: Record<VerifyMethod, { title: string; description: string; su
 
 // TODO: 학교별 주소가 정해지면 바꿉니다. 지금은 v1에서 쓰던 경상국립대 주소입니다.
 const MAIL_SITE_URL = 'https://zm908.mailplug.com/member/login?host_domain=gnu.ac.kr&t=1758267300';
+// TODO: 인증번호 확인 API가 돌려주는 학교 이름으로 바꿉니다.
+const SAMPLE_SCHOOL_NAME = '경상국립대';
 
 export const VerifyScreen = () => {
   const insets = useSafeAreaInsets();
@@ -50,6 +54,8 @@ export const VerifyScreen = () => {
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const certificate = useCertificateForm();
   const webmail = useWebmailForm();
+  const requestSchoolVerify = useSessionStore((state) => state.requestSchoolVerify);
+  const completeSchoolVerify = useSessionStore((state) => state.completeSchoolVerify);
 
   const isFreshman = method === 'freshman';
   const text = METHOD_TEXT[method];
@@ -58,6 +64,7 @@ export const VerifyScreen = () => {
     isConfirmOpen: isLeaveConfirmOpen,
     confirmLeave: handleConfirmLeave,
     cancelLeave: handleCancelLeave,
+    leaveWithoutConfirm,
   } = useLeaveConfirm(certificate.hasInput || webmail.hasInput);
 
   /** 주소로 바로 들어와 돌아갈 화면이 없으면 홈으로 갑니다. */
@@ -72,7 +79,13 @@ export const VerifyScreen = () => {
   const handleRemoveFile = () => certificate.removeFile();
   const handleSubmit = () => {
     // TODO: 신입생은 합격증 업로드 API, 재학생은 인증번호 확인 API를 연결합니다.
-    // 성공하면 신청 완료 토스트를 띄우고 이전 화면으로 돌아갑니다.
+    // 처리 중에는 버튼을 막고, 성공하면 신청 완료 토스트를 띄웁니다.
+    if (isFreshman) {
+      requestSchoolVerify();
+    } else {
+      completeSchoolVerify(SAMPLE_SCHOOL_NAME);
+    }
+    leaveWithoutConfirm(handleBack);
   };
 
   return (
