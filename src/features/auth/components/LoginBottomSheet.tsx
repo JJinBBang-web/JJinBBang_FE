@@ -30,7 +30,7 @@ export type LoginBottomSheetProps = {
 const REASON_TEXT: Record<LoginReason, { title: string; description: string }> = {
   default: {
     title: '3초면 끝나요\n로그인하고 찐후기 보기',
-    description: '학교 인증하면 우리 학교 리뷰를 모두 볼 수 있어요',
+    description: '학교 인증하면 모든 후기를 볼 수 있어요',
   },
   wishlist: {
     title: '로그인하고\n마음에 드는 방을 찜해보세요!',
