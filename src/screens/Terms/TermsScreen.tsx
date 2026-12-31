@@ -3,10 +3,10 @@
  *
  * @description 처음 카카오 로그인한 사람이 가입에 필요한 약관에 동의하는 화면입니다.
  * 필수 약관 세 개에 모두 동의해야 「시작하기」가 켜지고, 누르면 가입 완료 화면으로 넘어갑니다.
- * 뒤로 가려 하면 가입을 그만둘지 한 번 묻습니다.
+ * 뒤로 가려 하면 가입을 그만둘지 한 번 묻고, 그만두면 로그인 전 상태로 돌아갑니다.
  *
  * 아직 연결하지 않은 것
- * - 가입 API(처리 중·실패 상태 포함)와 가입을 그만둘 때 로그인 해제: 아래 TODO 자리에 연결합니다.
+ * - 가입 API(처리 중·실패 상태 포함): 아래 TODO 자리에 연결합니다.
  */
 import { useState } from 'react';
 
@@ -17,6 +17,7 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { TermsRow } from '@/features/auth/components/TermsRow';
+import { useSessionStore } from '@/features/auth/store/useSessionStore';
 import { AppBar } from '@/shared/components/AppBar';
 import { BottomCTA } from '@/shared/components/BottomCTA';
 import { LeaveConfirmDialog } from '@/shared/components/LeaveConfirmDialog';
@@ -36,6 +37,8 @@ export const TermsScreen = () => {
     toggleAll: handleToggleAll,
   } = useTermsAgreement();
   const [openedTerm, setOpenedTerm] = useState<Term>();
+  const completeSignUp = useSessionStore((state) => state.completeSignUp);
+  const signOut = useSessionStore((state) => state.signOut);
   const {
     isConfirmOpen: isLeaveConfirmOpen,
     confirmLeave,
@@ -50,11 +53,12 @@ export const TermsScreen = () => {
   const handleStart = () => {
     // TODO: 가입 API(선택 약관 동의 여부 포함)를 연결하고, 성공했을 때만 넘어갑니다.
     // 처리 중에는 버튼을 막고, 실패하면 「가입하지 못했어요. 잠시 뒤 다시 시도해 주세요」를 보여 줍니다.
+    completeSignUp();
     leaveWithoutConfirm(() => router.replace('/welcome'));
   };
 
   const handleConfirmLeave = () => {
-    // TODO: 카카오 로그인을 연결하면, 가입을 그만둘 때 로그인 상태도 풉니다.
+    signOut();
     confirmLeave();
   };
 
