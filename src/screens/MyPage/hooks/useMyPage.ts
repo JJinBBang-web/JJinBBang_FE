@@ -1,13 +1,15 @@
 /**
  * useMyPage - MY 화면에 보여 줄 로그인 여부와 내 정보
  *
- * @description 아직 로그인 상태와 API가 없어서, Figma 시안(마이페이지_01)과 같은 샘플을 돌려줍니다.
- * TODO: 로그인 상태 저장소와 내 정보 API(GET /me, GET /me/stats 등)를 연결하면 샘플을 지웁니다.
+ * @description 로그인 여부와 학교 인증 상태는 useSessionStore에서 읽습니다.
+ * 내 정보 API가 아직 없어서, 그 밖의 내용(닉네임, 활동 요약, 내가 쓴 찐빵)은 Figma 시안(마이페이지_01)과 같은 샘플입니다.
+ * TODO: 내 정보 API(GET /me, GET /me/stats 등)를 연결하면 샘플을 지웁니다.
  *       불러오는 중(스켈레톤)과 실패(「불러오지 못했어요」 + 「다시 시도」) 상태도 그때 넣습니다.
  *
  * @example
  * const { isLoggedIn, data } = useMyPage();
  */
+import { useSessionStore } from '@/features/auth/store/useSessionStore';
 import type { MyPageData } from '@/screens/MyPage/types/myPage';
 
 const SAMPLE_DATA: MyPageData = {
@@ -47,4 +49,15 @@ const SAMPLE_DATA: MyPageData = {
   ],
 };
 
-export const useMyPage = () => ({ isLoggedIn: true, data: SAMPLE_DATA });
+export const useMyPage = () => {
+  const isLoggedIn = useSessionStore((state) => state.status === 'member');
+  const verifyStatus = useSessionStore((state) => state.schoolVerifyStatus);
+  const schoolName = useSessionStore((state) => state.schoolName);
+
+  const data: MyPageData = {
+    ...SAMPLE_DATA,
+    profile: { ...SAMPLE_DATA.profile, verifyStatus, schoolName },
+  };
+
+  return { isLoggedIn, data };
+};
