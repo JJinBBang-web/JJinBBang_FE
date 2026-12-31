@@ -3,14 +3,19 @@
  *
  * @description 로그인하면 할 수 있는 일 세 가지와 카카오 로그인 버튼, 고객 지원 링크를 보여 줍니다.
  *
+ * 「카카오 로그인」을 누르면 로그인하고, 처음 온 사람은 약관 동의 화면으로 갑니다.
+ *
  * 아직 연결하지 않은 것 (아래 TODO)
- * - 카카오 로그인, 고객 지원 링크(공지사항·고객센터 주소 미정, 이용약관 전문)
+ * - 카카오 로그인 API, 고객 지원 링크(공지사항·고객센터 주소 미정, 이용약관 전문)
  *
  * @example
  * <GuestMyPage />
  */
 import { ScrollView, Text, View } from 'react-native';
 
+import { router } from 'expo-router';
+
+import { useSessionStore } from '@/features/auth/store/useSessionStore';
 import { BenefitCard, type BenefitCardProps } from '@/features/profile/components/BenefitCard';
 import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
@@ -37,8 +42,14 @@ const BENEFITS: BenefitCardProps[] = [
 const SUPPORT_LINKS = ['공지사항', '고객센터', '이용약관'] as const;
 
 export const GuestMyPage = () => {
+  const signIn = useSessionStore((state) => state.signIn);
+
   const handleKakaoLogin = () => {
-    // TODO: 카카오 로그인을 연결합니다. 처음 가입하는 사람은 약관 동의 화면(/terms)으로 이어집니다.
+    // TODO: 카카오 로그인 API를 연결하고, 성공했을 때만 아래를 실행합니다.
+    // 처음 가입하는 사람인지는 응답으로 정합니다. 지금은 늘 처음 온 사람으로 봅니다.
+    const isNewUser = true;
+    signIn(isNewUser);
+    if (isNewUser) router.push('/terms');
   };
   const handleOpenSupportLink = (link: (typeof SUPPORT_LINKS)[number]) => {
     // TODO: 공지사항·고객센터는 외부 링크(주소 미정), 이용약관은 약관 전문으로 연결합니다.

@@ -3,7 +3,7 @@
  *
  * @description 위에서부터 프로필, 활동 요약, 학교 인증 안내, 작성 가능한 후기, 내가 쓴 찐빵, 메뉴, 로그아웃 순서입니다.
  * 오른쪽 아래에 후기 쓰기 버튼이 떠 있고, 목록 끝이 가려지지 않도록 아래 여백을 둡니다.
- * 로그아웃은 「로그아웃할까요?」를 한 번 물은 뒤에 합니다.
+ * 로그아웃은 「로그아웃할까요?」를 한 번 물은 뒤에 하고, 그러면 로그인 전 MY로 바뀝니다.
  *
  * 아직 연결하지 않은 것 (아래 TODO)
  * - 이동할 화면이 아직 없는 곳: 후기 쓰기(WRT-01), 중개사 후기 쓰기(AGT-02), 후기 상세(RVD-01),
@@ -19,6 +19,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 
 import { router } from 'expo-router';
 
+import { useSessionStore } from '@/features/auth/store/useSessionStore';
 import { ActivitySummary } from '@/features/profile/components/ActivitySummary';
 import { ProfileHeader } from '@/features/profile/components/ProfileHeader';
 import type { VerifyChipProps } from '@/features/profile/components/VerifyChip';
@@ -53,6 +54,7 @@ export const MyPageContent = (props: MyPageContentProps) => {
   const { data } = props;
   const [isVerifyNoticeClosed, setIsVerifyNoticeClosed] = useState(false);
   const [isLogoutOpen, setIsLogoutOpen] = useState(false);
+  const signOut = useSessionStore((state) => state.signOut);
 
   const verifyNotice = isVerifyNoticeClosed ? undefined : data.verifyNotice;
 
@@ -82,7 +84,8 @@ export const MyPageContent = (props: MyPageContentProps) => {
   const handleCloseLogout = () => setIsLogoutOpen(false);
   const handleConfirmLogout = () => {
     setIsLogoutOpen(false);
-    // TODO: 로그아웃 API와 로그인 상태 저장소를 연결합니다.
+    // TODO: 로그아웃 API를 연결합니다.
+    signOut();
   };
 
   return (
