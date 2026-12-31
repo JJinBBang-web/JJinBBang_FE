@@ -6,7 +6,7 @@
  * 로그아웃은 「로그아웃할까요?」를 한 번 물은 뒤에 하고, 그러면 로그인 전 MY로 바뀝니다.
  *
  * 아직 연결하지 않은 것 (아래 TODO)
- * - 이동할 화면이 아직 없는 곳: 후기 쓰기(WRT-01), 중개사 후기 쓰기(AGT-02), 후기 상세(RVD-01),
+ * - 이동할 화면이 아직 없는 곳: 작성 안내 시트(WRT-01), 중개사 후기 쓰기(AGT-02), 후기 상세(RVD-01),
  *   내가 쓴 찐빵 전체(MY-02), 메뉴 하위 화면(MY-03)
  * - 로그아웃 API와 인증 안내를 닫았다는 기록
  *
@@ -62,9 +62,8 @@ export const MyPageContent = (props: MyPageContentProps) => {
   // TODO: 닫았다는 기록을 남겨 다음에 들어와도 다시 보이지 않게 합니다 (완료 안내는 한 번만).
   const handleCloseVerifyNotice = () => setIsVerifyNoticeClosed(true);
 
-  const handleWriteReview = () => {
-    // TODO: 후기 쓰기 화면(WRT-01)을 만들면 이동합니다.
-  };
+  // TODO: 작성 안내 시트(WRT-01)를 만들면 그 시트를 먼저 띄웁니다.
+  const handleWriteReview = () => router.push('/review-write');
   const handleWriteAgentReview = () => {
     // TODO: 중개사 후기 쓰기 화면(AGT-02)을 만들면 이동합니다.
   };
